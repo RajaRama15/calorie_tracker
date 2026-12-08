@@ -1,0 +1,297 @@
+<!DOCTYPE html><html lang="id"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Daftar Akun - NutriCoach</title>
+<link href="https://fonts.googleapis.com" rel="preconnect">
+<link crossorigin href="https://fonts.gstatic.com" rel="preconnect">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "surface-dim": "#cfdaf2",
+            "on-error-container": "#93000a",
+            "error": "#ba1a1a",
+            "secondary-container": "#82f5c1",
+            "on-background": "#111c2d",
+            "primary-container": "#10b981",
+            "secondary-fixed": "#85f8c4",
+            "error-container": "#ffdad6",
+            "on-tertiary-fixed-variant": "#653e00",
+            "outline-variant": "#bbcabf",
+            "on-secondary": "#ffffff",
+            "on-surface-variant": "#3c4a42",
+            "on-tertiary-fixed": "#2a1700",
+            "surface-variant": "#d8e3fb",
+            "surface-container": "#e7eeff",
+            "on-error": "#ffffff",
+            "surface-container-lowest": "#ffffff",
+            "on-secondary-fixed": "#002114",
+            "secondary": "#006c4a",
+            "inverse-surface": "#263143",
+            "tertiary-container": "#e29100",
+            "on-primary": "#ffffff",
+            "on-primary-fixed-variant": "#005236",
+            "secondary-fixed-dim": "#68dba9",
+            "outline": "#6c7a71",
+            "on-secondary-container": "#00714e",
+            "inverse-on-surface": "#ecf1ff",
+            "primary": "#006c49",
+            "on-tertiary": "#ffffff",
+            "on-surface": "#111c2d",
+            "primary-fixed": "#6ffbbe",
+            "on-primary-fixed": "#002113",
+            "surface": "#f9f9ff",
+            "tertiary-fixed-dim": "#ffb95f",
+            "surface-tint": "#006c49",
+            "primary-fixed-dim": "#4edea3",
+            "on-primary-container": "#00422b",
+            "background": "#f9f9ff",
+            "surface-container-high": "#dee8ff",
+            "surface-container-highest": "#d8e3fb",
+            "on-tertiary-container": "#523200",
+            "tertiary-fixed": "#ffddb8",
+            "surface-bright": "#f9f9ff",
+            "surface-container-low": "#f0f3ff",
+            "tertiary": "#855300",
+            "on-secondary-fixed-variant": "#005137",
+            "inverse-primary": "#4edea3"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "space-sm": "0.5rem",
+            "space-lg": "1.5rem",
+            "space-xs": "0.25rem",
+            "gutter": "1rem",
+            "space-xl": "2rem",
+            "space-md": "1rem",
+            "margin": "1rem"
+          },
+          "fontFamily": {
+            "label-lg": ["Inter"],
+            "label-sm": ["Inter"],
+            "headline-md": ["Plus Jakarta Sans"],
+            "display-lg-mobile": ["Plus Jakarta Sans"],
+            "body-sm": ["Plus Jakarta Sans"],
+            "numeric-stat": ["Plus Jakarta Sans"],
+            "body-md": ["Plus Jakarta Sans"],
+            "headline-lg": ["Plus Jakarta Sans"],
+            "headline-sm": ["Plus Jakarta Sans"],
+            "body-lg": ["Plus Jakarta Sans"],
+            "display-lg": ["Plus Jakarta Sans"],
+            "label-md": ["Inter"]
+          },
+          "fontSize": {
+            "label-lg": ["14px", { "lineHeight": "18px", "letterSpacing": "0.01em", "fontWeight": "600" }],
+            "label-sm": ["10px", { "lineHeight": "14px", "letterSpacing": "0.04em", "fontWeight": "700" }],
+            "headline-md": ["22px", { "lineHeight": "30px", "letterSpacing": "-0.015em", "fontWeight": "700" }],
+            "display-lg-mobile": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.025em", "fontWeight": "800" }],
+            "body-sm": ["13px", { "lineHeight": "18px", "fontWeight": "400" }],
+            "numeric-stat": ["24px", { "lineHeight": "28px", "letterSpacing": "-0.02em", "fontWeight": "800" }],
+            "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+            "headline-lg": ["28px", { "lineHeight": "36px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "headline-sm": ["18px", { "lineHeight": "26px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "500" }],
+            "display-lg": ["40px", { "lineHeight": "48px", "letterSpacing": "-0.03em", "fontWeight": "800" }],
+            "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "600" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 500, 'GRAD' 0, 'opsz' 24;
+    }
+    .ambient-card {
+      box-shadow: 0px 4px 20px -2px rgba(15, 23, 42, 0.05);
+    }
+  </style>
+</head>
+<body class="bg-background text-on-background min-h-[884px] flex flex-col antialiased selection:bg-primary-fixed selection:text-on-primary-fixed" data-stitch-vh="min-h-[884px]===min-h-screen">
+<!-- TopAppBar -->
+<header class="sticky top-0 z-30 docked full-width bg-surface/85 backdrop-blur-md">
+<div class="flex justify-between items-center w-full px-4 h-16 max-w-md mx-auto">
+<button aria-label="Kembali" class="w-11 h-11 rounded-full flex items-center justify-center text-on-surface hover:bg-surface-container active:scale-[0.97] transition-all duration-200" type="button">
+<span class="material-symbols-outlined" data-icon="arrow_back">arrow_back</span>
+</button>
+<div class="flex items-center gap-2">
+<svg aria-label="NutriCoach Logo" class="w-7 h-7 rounded-lg shrink-0 shadow-xs" role="img" viewBox="20 20 160 160" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="nutriLogoGrad" x1="0%" x2="100%" y1="0%" y2="100%"><stop offset="0%" stop-color="#10b981"></stop><stop offset="100%" stop-color="#059669"></stop></linearGradient></defs><rect fill="url(#nutriLogoGrad)" height="160" rx="40" width="160" x="20" y="20"></rect><path d="M62 138 V62 H80 L118 112 V62 H138 V138 H120 L82 88 V138 H62 Z" fill="#ffffff"></path><path d="M138 48 C152 48 160 56 160 70 C146 70 138 62 138 48 Z" fill="#a7f3d0"></path></svg>
+<h1 class="font-headline-sm text-headline-sm font-bold text-on-surface tracking-tight">Daftar Akun</h1>
+</div>
+<div aria-hidden="true" class="w-11 h-11"></div>
+</div>
+</header>
+<!-- Main Content -->
+<main class="flex-1 w-full max-w-md mx-auto px-gutter pt-2 pb-10 flex flex-col gap-space-lg">
+<!-- Intro Header -->
+<div class="space-y-1">
+<p class="font-body-md text-body-md text-on-surface-variant">
+        Pilih peran Anda untuk memulai perjalanan nutrisi dan performa yang terukur.
+      </p>
+</div>
+<!-- Role Selector -->
+<section aria-label="Pemilih Peran">
+<label class="block font-label-md text-label-md text-on-surface-variant mb-2.5">Daftar Sebagai</label>
+<div class="grid grid-cols-2 gap-3">
+<!-- Card: Atlet / Klien (Active) -->
+<button class="role-card relative flex flex-col items-start p-4 rounded-xl border-2 border-primary-container bg-secondary-container/25 text-left active:scale-[0.97] transition-all duration-200 ambient-card" id="role-athlete" onclick="selectRole(&#39;athlete&#39;)" type="button">
+<div class="flex items-center justify-between w-full mb-3">
+<div class="w-10 h-10 rounded-lg bg-primary-container text-on-primary flex items-center justify-center">
+<span class="material-symbols-outlined" data-icon="directions_run">directions_run</span>
+</div>
+<span class="role-check material-symbols-outlined text-primary-container" data-icon="check_circle" style="font-variation-settings: &#39;FILL&#39; 1;">check_circle</span>
+</div>
+<span class="font-headline-sm text-headline-sm font-bold text-on-surface leading-snug">Atlet</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">Pantau makro &amp; target</span>
+</button>
+<!-- Card: Pelatih (Coach) (Inactive) -->
+<button class="role-card relative flex flex-col items-start p-4 rounded-xl border border-outline-variant/60 bg-surface-container-lowest text-left hover:bg-surface-container-low active:scale-[0.97] transition-all duration-200 ambient-card" id="role-coach" onclick="selectRole(&#39;coach&#39;)" type="button">
+<div class="flex items-center justify-between w-full mb-3">
+<div class="w-10 h-10 rounded-lg bg-surface-container text-on-surface-variant flex items-center justify-center">
+<span class="material-symbols-outlined" data-icon="sports">sports</span>
+</div>
+<span class="role-check hidden material-symbols-outlined text-primary-container" data-icon="check_circle" style="font-variation-settings: &#39;FILL&#39; 1;">check_circle</span>
+</div>
+<span class="font-headline-sm text-headline-sm font-bold text-on-surface leading-snug">Pelatih</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">Kelola program klien</span>
+</button>
+</div>
+</section>
+<!-- Registration Form -->
+<form class="flex flex-col gap-5" id="register-form" onsubmit="event.preventDefault();">
+<!-- Nama Lengkap -->
+<div class="space-y-1.5">
+<label class="block font-label-lg text-label-lg text-on-surface" for="full-name">Nama Lengkap</label>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3.5 top-1/2 -translate-y-1/2 text-outline text-[20px]" data-icon="person">person</span>
+<input class="w-full h-12 pl-11 pr-4 rounded-xl bg-surface-container-lowest border border-outline-variant/70 font-body-md text-body-md text-on-surface placeholder:text-outline/70 focus:outline-none focus:border-primary-container focus:ring-2 focus:ring-primary-container/20 transition-all" id="full-name" name="full-name" placeholder="Budi Santoso" required type="text">
+</div>
+</div>
+<!-- Email -->
+<div class="space-y-1.5">
+<label class="block font-label-lg text-label-lg text-on-surface" for="email">Email</label>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3.5 top-1/2 -translate-y-1/2 text-outline text-[20px]" data-icon="mail">mail</span>
+<input class="w-full h-12 pl-11 pr-4 rounded-xl bg-surface-container-lowest border border-outline-variant/70 font-body-md text-body-md text-on-surface placeholder:text-outline/70 focus:outline-none focus:border-primary-container focus:ring-2 focus:ring-primary-container/20 transition-all" id="email" name="email" placeholder="budi@email.com" required type="email">
+</div>
+</div>
+<!-- Kata Sandi -->
+<div class="space-y-1.5">
+<label class="block font-label-lg text-label-lg text-on-surface" for="password">Kata Sandi</label>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3.5 top-1/2 -translate-y-1/2 text-outline text-[20px]" data-icon="lock">lock</span>
+<input class="w-full h-12 pl-11 pr-12 rounded-xl bg-surface-container-lowest border border-outline-variant/70 font-body-md text-body-md text-on-surface placeholder:text-outline/70 focus:outline-none focus:border-primary-container focus:ring-2 focus:ring-primary-container/20 transition-all" id="password" name="password" placeholder="Minimal 8 karakter" required type="password">
+<button aria-label="Tampilkan kata sandi" class="absolute right-2 top-1/2 -translate-y-1/2 w-9 h-9 rounded-lg flex items-center justify-center text-outline hover:text-on-surface hover:bg-surface-container-low transition-colors" onclick="togglePassword()" type="button">
+<span class="material-symbols-outlined text-[20px]" data-icon="visibility" id="password-eye">visibility</span>
+</button>
+</div>
+</div>
+<!-- Athlete-Specific Section -->
+<div class="flex flex-col gap-5 transition-all duration-300" id="athlete-section">
+<!-- Tujuan Program -->
+
+<!-- Kode Referral Pelatih (Opsional) -->
+<div class="space-y-1.5">
+<label class="block font-label-lg text-label-lg text-on-surface" for="referral-code">Kode Referral Pelatih (Opsional)</label>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3.5 top-1/2 -translate-y-1/2 text-outline text-[20px]" data-icon="qr_code_2">qr_code_2</span>
+<input class="w-full h-12 pl-11 pr-4 rounded-xl bg-surface-container-lowest border border-outline-variant/70 font-body-md text-body-md text-on-surface placeholder:text-outline/70 focus:outline-none focus:border-primary-container focus:ring-2 focus:ring-primary-container/20 transition-all" id="referral-code" name="referral-code" placeholder="COACHANDI-99" type="text">
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant flex items-start gap-1.5 pt-0.5">
+<span class="material-symbols-outlined text-primary text-[16px] shrink-0 mt-0.5" data-icon="info">info</span>
+<span>Kode ini menghubungkan akun Anda langsung ke dasbor pelatih.</span>
+</p>
+</div>
+</div>
+<!-- Primary Action Button -->
+<div class="pt-3">
+<button class="w-full h-13 py-3.5 rounded-xl bg-primary-container text-on-primary font-label-lg text-label-lg font-bold shadow-sm hover:bg-primary active:scale-[0.97] transition-all duration-200 flex items-center justify-center gap-2" type="submit">
+<span>Buat Akun Sekarang</span>
+<span class="material-symbols-outlined text-[20px]" data-icon="arrow_forward">arrow_forward</span>
+</button>
+</div>
+</form>
+<!-- Bottom Login Link -->
+<div class="text-center pt-1">
+<p class="font-body-md text-body-md text-on-surface-variant">
+        Sudah punya akun?
+        <a class="font-label-lg text-label-lg text-primary font-bold hover:underline ml-1" href="#">Masuk</a>
+</p>
+</div>
+</main>
+<script>
+    function selectRole(role) {
+      const athleteCard = document.getElementById('role-athlete');
+      const coachCard = document.getElementById('role-coach');
+      const athleteSection = document.getElementById('athlete-section');
+
+      const activeClasses = ['border-2', 'border-primary-container', 'bg-secondary-container/25'];
+      const inactiveClasses = ['border', 'border-outline-variant/60', 'bg-surface-container-lowest', 'hover:bg-surface-container-low'];
+
+      if (role === 'athlete') {
+        athleteCard.classList.remove(...inactiveClasses);
+        athleteCard.classList.add(...activeClasses);
+        athleteCard.querySelector('.role-check').classList.remove('hidden');
+        athleteCard.querySelector('div > div').classList.replace('bg-surface-container', 'bg-primary-container');
+        athleteCard.querySelector('div > div').classList.replace('text-on-surface-variant', 'text-on-primary');
+
+        coachCard.classList.remove(...activeClasses);
+        coachCard.classList.add(...inactiveClasses);
+        coachCard.querySelector('.role-check').classList.add('hidden');
+        coachCard.querySelector('div > div').classList.replace('bg-primary-container', 'bg-surface-container');
+        coachCard.querySelector('div > div').classList.replace('text-on-primary', 'text-on-surface-variant');
+
+        athleteSection.classList.remove('hidden');
+      } else {
+        coachCard.classList.remove(...inactiveClasses);
+        coachCard.classList.add(...activeClasses);
+        coachCard.querySelector('.role-check').classList.remove('hidden');
+        coachCard.querySelector('div > div').classList.replace('bg-surface-container', 'bg-primary-container');
+        coachCard.querySelector('div > div').classList.replace('text-on-surface-variant', 'text-on-primary');
+
+        athleteCard.classList.remove(...activeClasses);
+        athleteCard.classList.add(...inactiveClasses);
+        athleteCard.querySelector('.role-check').classList.add('hidden');
+        athleteCard.querySelector('div > div').classList.replace('bg-primary-container', 'bg-surface-container');
+        athleteCard.querySelector('div > div').classList.replace('text-on-primary', 'text-on-surface-variant');
+
+        athleteSection.classList.add('hidden');
+      }
+    }
+
+    function selectGoal(selectedBtn) {
+      const pills = document.querySelectorAll('.goal-pill');
+      pills.forEach(pill => {
+        pill.classList.remove('border-2', 'border-primary-container', 'bg-secondary-container/30', 'text-on-primary-fixed');
+        pill.classList.add('border', 'border-outline-variant/70', 'bg-surface-container-lowest', 'text-on-surface-variant', 'hover:bg-surface-container-low');
+      });
+      selectedBtn.classList.remove('border', 'border-outline-variant/70', 'bg-surface-container-lowest', 'text-on-surface-variant', 'hover:bg-surface-container-low');
+      selectedBtn.classList.add('border-2', 'border-primary-container', 'bg-secondary-container/30', 'text-on-primary-fixed');
+    }
+
+    function togglePassword() {
+      const input = document.getElementById('password');
+      const eye = document.getElementById('password-eye');
+      if (input.type === 'password') {
+        input.type = 'text';
+        eye.textContent = 'visibility_off';
+      } else {
+        input.type = 'password';
+        eye.textContent = 'visibility';
+      }
+    }
+  </script>
+
+
+</body></html>

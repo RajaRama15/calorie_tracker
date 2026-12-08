@@ -1,0 +1,495 @@
+<!DOCTYPE html><html class="light" lang="id"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>NutriCoach — Analitik Time-Series Atlet</title>
+<link href="https://fonts.googleapis.com" rel="preconnect">
+<link crossorigin href="https://fonts.gstatic.com" rel="preconnect">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "surface-variant": "#d8e3fb",
+            "inverse-primary": "#4edea3",
+            "background": "#f9f9ff",
+            "on-primary-fixed-variant": "#005236",
+            "surface-container-lowest": "#ffffff",
+            "on-secondary-fixed": "#002114",
+            "tertiary": "#855300",
+            "on-surface-variant": "#3c4a42",
+            "on-error": "#ffffff",
+            "on-secondary": "#ffffff",
+            "on-primary-container": "#00422b",
+            "inverse-on-surface": "#ecf1ff",
+            "on-surface": "#111c2d",
+            "inverse-surface": "#263143",
+            "on-background": "#111c2d",
+            "surface-container-high": "#dee8ff",
+            "error-container": "#ffdad6",
+            "secondary-container": "#82f5c1",
+            "surface-container-low": "#f0f3ff",
+            "tertiary-fixed-dim": "#ffb95f",
+            "outline-variant": "#bbcabf",
+            "secondary-fixed": "#85f8c4",
+            "surface-container": "#e7eeff",
+            "on-tertiary": "#ffffff",
+            "surface": "#f9f9ff",
+            "secondary": "#006c4a",
+            "tertiary-container": "#e29100",
+            "error": "#ba1a1a",
+            "primary-container": "#10b981",
+            "primary-fixed": "#6ffbbe",
+            "surface-container-highest": "#d8e3fb",
+            "on-secondary-fixed-variant": "#005137",
+            "surface-bright": "#f9f9ff",
+            "on-error-container": "#93000a",
+            "primary-fixed-dim": "#4edea3",
+            "outline": "#6c7a71",
+            "on-primary-fixed": "#002113",
+            "primary": "#006c49",
+            "tertiary-fixed": "#ffddb8",
+            "surface-dim": "#cfdaf2",
+            "surface-tint": "#006c49",
+            "secondary-fixed-dim": "#68dba9",
+            "on-primary": "#ffffff",
+            "on-tertiary-fixed": "#2a1700",
+            "on-secondary-container": "#00714e",
+            "on-tertiary-fixed-variant": "#653e00",
+            "on-tertiary-container": "#523200"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "space-xs": "0.25rem",
+            "space-sm": "0.5rem",
+            "space-lg": "1.5rem",
+            "space-xl": "2rem",
+            "gutter": "1rem",
+            "margin": "1rem",
+            "space-md": "1rem"
+          },
+          "fontFamily": {
+            "headline-lg": ["Plus Jakarta Sans"],
+            "label-md": ["Inter"],
+            "display-lg": ["Plus Jakarta Sans"],
+            "label-sm": ["Inter"],
+            "body-sm": ["Plus Jakarta Sans"],
+            "display-lg-mobile": ["Plus Jakarta Sans"],
+            "numeric-stat": ["Plus Jakarta Sans"],
+            "label-lg": ["Inter"],
+            "body-md": ["Plus Jakarta Sans"],
+            "headline-sm": ["Plus Jakarta Sans"],
+            "body-lg": ["Plus Jakarta Sans"],
+            "headline-md": ["Plus Jakarta Sans"]
+          },
+          "fontSize": {
+            "headline-lg": ["28px", { "lineHeight": "36px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "600" }],
+            "display-lg": ["40px", { "lineHeight": "48px", "letterSpacing": "-0.03em", "fontWeight": "800" }],
+            "label-sm": ["10px", { "lineHeight": "14px", "letterSpacing": "0.04em", "fontWeight": "700" }],
+            "body-sm": ["13px", { "lineHeight": "18px", "fontWeight": "400" }],
+            "display-lg-mobile": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.025em", "fontWeight": "800" }],
+            "numeric-stat": ["24px", { "lineHeight": "28px", "letterSpacing": "-0.02em", "fontWeight": "800" }],
+            "label-lg": ["14px", { "lineHeight": "18px", "letterSpacing": "0.01em", "fontWeight": "600" }],
+            "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+            "headline-sm": ["18px", { "lineHeight": "26px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "500" }],
+            "headline-md": ["22px", { "lineHeight": "30px", "letterSpacing": "-0.015em", "fontWeight": "700" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+    .card-elevation {
+      box-shadow: 0px 4px 20px -2px rgba(15, 23, 42, 0.05);
+    }
+  </style>
+</head>
+<body class="bg-background text-on-background antialiased">
+<div class="flex min-h-[1024px]" data-stitch-vh="min-h-[1024px]===min-h-screen">
+<!-- SideNavBar (Desktop) -->
+<aside class="hidden md:flex flex-col w-64 shrink-0 bg-surface-container-low dark:bg-inverse-surface z-30">
+<div class="flex flex-col justify-between h-full px-4 py-6">
+<div class="space-y-6">
+<!-- Brand Logo -->
+<div class="px-2 flex items-center gap-2.5">
+<svg aria-label="NutriCoach Logo" class="w-9 h-9 rounded-xl shrink-0 shadow-sm" role="img" viewBox="20 20 160 160" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="nutriLogoGrad" x1="0%" x2="100%" y1="0%" y2="100%"><stop offset="0%" stop-color="#10b981"></stop><stop offset="100%" stop-color="#059669"></stop></linearGradient></defs><rect fill="url(#nutriLogoGrad)" height="160" rx="40" width="160" x="20" y="20"></rect><path d="M62 138 V62 H80 L118 112 V62 H138 V138 H120 L82 88 V138 H62 Z" fill="#ffffff"></path><path d="M138 48 C152 48 160 56 160 70 C146 70 138 62 138 48 Z" fill="#a7f3d0"></path></svg>
+<span class="font-headline-md text-headline-md font-extrabold text-primary dark:text-inverse-primary tracking-tight">NutriCoach</span>
+</div>
+<!-- Coach Profile Header -->
+<div class="flex items-center gap-3 px-3 py-3 rounded-xl bg-surface-container-lowest shadow-sm">
+<img alt="Foto profil pelatih Andi Pratama" class="w-10 h-10 rounded-full object-cover ring-2 ring-primary/20 shrink-0" data-alt="A bright, clean studio portrait of an Indonesian male sports nutritionist and coach in his early thirties wearing a sleek emerald athletic polo shirt. Soft natural daylight illuminates his confident, supportive expression against a minimal light-mode background with subtle cool slate and mint accents, matching a modern high-performance digital health platform." src="https://lh3.googleusercontent.com/aida/ALJJyrCvm-5q1LkmIkFarkJOoy02P59y2CBM2RhL7YE5lBRTPd5XMLiwspFcWovMlnBJQgQry4JIsZzNQR00wyMbQgR0-OLcs4vGasNv7CWGTkOvkIa9WD_zCElwoUhGHmtzKSW6TA_YpGe8Rr3OAVxRP00vlUz7HDM1BhevHiYOQf8uyDdswg4uAZidSFVKU5Vs5f2URPQbq_osB-VzCz5kMcBKDL9VcZKWU_mMwsDdWgi993m20w">
+<div class="min-w-0">
+<p class="font-label-lg text-label-lg text-on-surface truncate">Andi Pratama</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant truncate">Pelatih NutriCoach</p>
+</div>
+</div>
+<!-- Navigation Tabs -->
+<nav aria-label="Navigasi Utama" class="space-y-1.5">
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-on-surface-variant dark:text-surface-variant hover:bg-surface-container dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-inverse-on-surface active:scale-[0.97] transition-all duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]" data-icon="groups">groups</span>
+<span class="font-label-lg text-label-lg">Ringkasan &amp; Daftar Atlet</span>
+</a>
+<a aria-current="page" class="flex items-center gap-3 px-3 py-2.5 rounded-xl bg-surface-container-lowest text-primary dark:text-inverse-primary font-bold shadow-sm hover:bg-surface-container dark:hover:bg-surface-container-high active:scale-[0.97] transition-all duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]" data-icon="monitoring" style="font-variation-settings: &#39;FILL&#39; 1;">monitoring</span>
+<span class="font-label-lg text-label-lg">Analitik Time-Series</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-on-surface-variant dark:text-surface-variant hover:bg-surface-container dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-inverse-on-surface active:scale-[0.97] transition-all duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]" data-icon="tune">tune</span>
+<span class="font-label-lg text-label-lg">Atur Target &amp; Profil Pelatih</span>
+</a>
+</nav>
+</div>
+<!-- Footer Tab -->
+<div>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-on-surface-variant dark:text-surface-variant hover:bg-surface-container dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-inverse-on-surface active:scale-[0.97] transition-all duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]" data-icon="logout">logout</span>
+<span class="font-label-lg text-label-lg">Keluar</span>
+</a>
+</div>
+</div>
+</aside>
+<!-- Main Column -->
+<div class="flex-1 flex flex-col min-w-0">
+<!-- TopNavBar -->
+<header class="bg-surface-container-lowest/85 dark:bg-inverse-surface/80 backdrop-blur-md shadow-sm dark:shadow-none flex justify-between items-center w-full px-6 py-3 sticky top-0 z-40">
+<div class="flex items-center gap-3">
+<span class="md:hidden font-headline-md text-headline-md font-extrabold text-primary dark:text-inverse-primary">NutriCoach</span>
+<div class="hidden md:flex items-center gap-2">
+<span class="font-headline-sm text-headline-sm text-on-surface">Dasbor Pelatih</span>
+<span class="text-outline-variant">/</span>
+<span class="font-body-md text-body-md text-on-surface-variant">Analitik Time-Series</span>
+</div>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="flex-1 p-6 lg:p-8 max-w-7xl w-full mx-auto space-y-6">
+<!-- Athlete Header & Time Range Selector -->
+<section class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+<div class="flex items-center gap-4">
+<img alt="Foto profil atlet Budi Santoso" class="w-14 h-14 rounded-2xl object-cover ring-2 ring-primary-container/30 shrink-0" data-alt="A high-key, energetic athletic portrait of a young Indonesian male runner in his twenties wearing modern breathable training gear. Natural morning light highlights his focused expression against a clean, airy light-mode background with subtle emerald and cool blue tones, evoking metabolic precision and sport functionalism." src="https://lh3.googleusercontent.com/aida/ALJJyrDKng8CPzuWojmO8MLnypLjT9ESsSzhVKs5aOJuSUqxtFfPatTtev5scGOmAlw8kid9rDsGi-YrH-Pr5rG_D75iw3hS4X1hnisjQFoZSeZpvJbCNfDIbLBHwgPl7QMPHAJ2IAg9kysj8vJ8bKKNz5GNmL4sv-8qsI5teVGJgepLx8PqmXm2MV-TtxMwqLXeJwFXGLERS0aPd3tu_1TlAqoA2sV-UfrF4VVCtCWDNnMREUTLuw">
+<div>
+<div class="flex items-center gap-2.5 flex-wrap">
+<h1 class="font-headline-lg text-headline-lg text-on-surface">Budi Santoso</h1>
+<span class="px-2.5 py-0.5 rounded-full bg-secondary-container/50 text-on-secondary-fixed-variant font-label-sm text-label-sm">
+                  Aktif
+                </span>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant mt-0.5">
+                Program: <span class="font-semibold text-on-surface">Cutting</span> • Target: <span class="font-semibold text-on-surface">2.100 kkal/hari</span> • <span class="font-semibold text-on-surface">74 kg / 175 cm</span>
+</p>
+</div>
+</div>
+<!-- Time Range Selector -->
+<div aria-label="Pemilih Rentang Waktu" class="inline-flex items-center bg-surface-container-lowest border border-outline-variant/40 rounded-xl p-1 card-elevation self-start sm:self-auto" role="group">
+<button class="range-btn px-3.5 py-1.5 rounded-lg font-label-md text-label-md text-on-surface-variant hover:text-on-surface transition-all duration-200" data-range="7" type="button">
+              7 Hari
+            </button>
+<button class="range-btn px-3.5 py-1.5 rounded-lg font-label-md text-label-md bg-primary-container text-on-primary shadow-sm transition-all duration-200" data-range="14" type="button">
+              14 Hari
+            </button>
+<button class="range-btn px-3.5 py-1.5 rounded-lg font-label-md text-label-md text-on-surface-variant hover:text-on-surface transition-all duration-200" data-range="30" type="button">
+              30 Hari
+            </button>
+</div>
+</section>
+<!-- 1) 3 Kartu Ringkasan Kepatuhan -->
+<section class="grid grid-cols-1 md:grid-cols-3 gap-6">
+<!-- Card 1: Rata-rata Kalori -->
+<div class="bg-surface-container-lowest border border-outline-variant/40 rounded-xl p-5 card-elevation flex flex-col justify-between gap-4">
+<div class="flex items-center justify-between">
+<span class="font-label-md text-label-md text-on-surface-variant">Rata-rata Kalori</span>
+<span class="w-9 h-9 rounded-xl bg-primary-container/10 text-primary flex items-center justify-center">
+<span class="material-symbols-outlined text-[20px]" data-icon="local_fire_department">local_fire_department</span>
+</span>
+</div>
+<div>
+<div class="flex items-baseline gap-1.5">
+<span class="font-numeric-stat text-numeric-stat text-on-surface">2.080</span>
+<span class="font-body-md text-body-md text-on-surface-variant">/ 2.100 kkal</span>
+</div>
+<div class="mt-3 w-full h-2 rounded-full bg-surface-container-low overflow-hidden">
+<div class="h-full rounded-full bg-primary-container" style="width: 99%;"></div>
+</div>
+<p class="font-body-sm text-body-sm text-primary mt-2 font-medium">99% dari target harian</p>
+</div>
+</div>
+<!-- Card 2: Rata-rata Protein -->
+<div class="bg-surface-container-lowest border border-outline-variant/40 rounded-xl p-5 card-elevation flex flex-col justify-between gap-4">
+<div class="flex items-center justify-between">
+<span class="font-label-md text-label-md text-on-surface-variant">Rata-rata Protein</span>
+<span class="px-2.5 py-1 rounded-full bg-tertiary-fixed text-on-tertiary-fixed-variant font-label-sm text-label-sm">
+                Kurang
+              </span>
+</div>
+<div>
+<div class="flex items-baseline gap-1.5">
+<span class="font-numeric-stat text-numeric-stat text-on-surface">122g</span>
+<span class="font-body-md text-body-md text-on-surface-variant">/ 150g</span>
+</div>
+<div class="mt-3 w-full h-2 rounded-full bg-surface-container-low overflow-hidden">
+<div class="h-full rounded-full bg-tertiary-container" style="width: 81%;"></div>
+</div>
+<p class="font-body-sm text-body-sm text-tertiary mt-2 font-medium">Defisit 28g/hari dari target</p>
+</div>
+</div>
+<!-- Card 3: Skor Kepatuhan -->
+<div class="bg-surface-container-lowest border border-outline-variant/40 rounded-xl p-5 card-elevation flex flex-col justify-between gap-4">
+<div class="flex items-center justify-between">
+<span class="font-label-md text-label-md text-on-surface-variant">Skor Kepatuhan</span>
+<span class="w-9 h-9 rounded-xl bg-secondary-container/40 text-secondary flex items-center justify-center">
+<span class="material-symbols-outlined text-[20px]" data-icon="verified">verified</span>
+</span>
+</div>
+<div>
+<div class="flex items-baseline gap-2">
+<span class="font-numeric-stat text-numeric-stat text-on-surface">85%</span>
+<span class="font-body-md text-body-md text-on-surface-variant">• 12/14 Hari</span>
+</div>
+<div class="mt-3 w-full h-2 rounded-full bg-surface-container-low overflow-hidden">
+<div class="h-full rounded-full bg-primary" style="width: 85%;"></div>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-2">Konsistensi log makanan sangat baik</p>
+</div>
+</div>
+</section>
+<!-- 2) Kartu Grafik Deret Waktu (Time-Series) Asupan Kalori vs Garis Target -->
+<section class="bg-surface-container-lowest border border-outline-variant/40 rounded-xl p-6 card-elevation">
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
+<div>
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Asupan Kalori vs Garis Target (14 Hari)</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">Perbandingan asupan kalori harian terhadap target 2.100 kkal</p>
+</div>
+<div class="flex items-center gap-5">
+<div class="flex items-center gap-2">
+<span class="w-3 h-3 rounded-sm bg-primary-container inline-block"></span>
+<span class="font-label-md text-label-md text-on-surface-variant">Asupan Kalori</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="w-4 border-t-2 border-dashed border-tertiary inline-block"></span>
+<span class="font-label-md text-label-md text-on-surface-variant">Target (2.100 kkal)</span>
+</div>
+</div>
+</div>
+<!-- Chart Container -->
+<div class="relative h-64 w-full pt-4 pb-8 pl-12 pr-2">
+<!-- Y-Axis Labels -->
+<div class="absolute left-0 top-4 bottom-8 flex flex-col justify-between text-right pr-2 font-label-sm text-label-sm text-on-surface-variant">
+<span>2.600</span>
+<span>2.100</span>
+<span>1.600</span>
+<span>1.100</span>
+</div>
+<!-- Grid Lines & Target Line -->
+<div class="relative h-full w-full border-l border-b border-outline-variant/50">
+<div class="absolute inset-x-0 top-0 border-t border-outline-variant/25"></div>
+<!-- Target Line at 2.100 kkal (approx 33.3% from top on 1100-2600 scale) -->
+<div class="absolute inset-x-0 border-t-2 border-dashed border-tertiary z-10 pointer-events-none" style="top: 33.3%;">
+<span class="absolute -top-5 right-0 px-2 py-0.5 rounded bg-tertiary-fixed text-on-tertiary-fixed-variant font-label-sm text-label-sm">
+                  Target: 2.100 kkal
+                </span>
+</div>
+<div class="absolute inset-x-0 top-2/3 border-t border-outline-variant/25"></div>
+<!-- 14-Day Bars -->
+<div class="relative h-full w-full grid grid-cols-14 gap-2 items-end px-2 z-20" id="calorie-chart-bars" style="grid-template-columns: repeat(14, minmax(0, 1fr));">
+<!-- Bars injected by JS for clean interactivity -->
+</div>
+</div>
+</div>
+</section>
+<!-- 3) Tabel Distribusi Makronutrisi Harian -->
+<section class="bg-surface-container-lowest border border-outline-variant/40 rounded-xl card-elevation overflow-hidden">
+<div class="p-6 pb-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+<div>
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Distribusi Makronutrisi Harian</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">Rincian asupan kalori, protein, karbohidrat, dan lemak harian</p>
+</div>
+<span class="font-label-md text-label-md text-on-surface-variant">Menampilkan 7 hari terakhir</span>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface-container-low/70 border-y border-outline-variant/30">
+<th class="py-3 px-6 font-label-md text-label-md text-on-surface-variant">Tanggal</th>
+<th class="py-3 px-6 font-label-md text-label-md text-on-surface-variant">Kalori</th>
+<th class="py-3 px-6 font-label-md text-label-md text-on-surface-variant">Protein</th>
+<th class="py-3 px-6 font-label-md text-label-md text-on-surface-variant">Karbohidrat</th>
+<th class="py-3 px-6 font-label-md text-label-md text-on-surface-variant">Lemak</th>
+<th class="py-3 px-6 font-label-md text-label-md text-on-surface-variant">Status</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant/25 font-body-md text-body-md">
+<tr class="bg-primary-container/5 hover:bg-surface-container-low/40 transition-colors">
+<td class="py-3.5 px-6 font-semibold text-on-surface">Hari Ini</td>
+<td class="py-3.5 px-6 font-semibold text-on-surface">1.650 kkal</td>
+<td class="py-3.5 px-6 text-tertiary font-semibold">130 g</td>
+<td class="py-3.5 px-6 text-on-surface-variant">140 g</td>
+<td class="py-3.5 px-6 text-on-surface-variant">50 g</td>
+<td class="py-3.5 px-6">
+<span class="inline-flex items-center px-2.5 py-1 rounded-full bg-surface-container-high text-primary font-label-sm text-label-sm">Berjalan</span>
+</td>
+</tr>
+<tr class="hover:bg-surface-container-low/40 transition-colors">
+<td class="py-3.5 px-6 font-medium text-on-surface">14 Mei 2025</td>
+<td class="py-3.5 px-6 font-semibold text-on-surface">2.090 kkal</td>
+<td class="py-3.5 px-6 text-on-surface">146 g</td>
+<td class="py-3.5 px-6 text-on-surface-variant">215 g</td>
+<td class="py-3.5 px-6 text-on-surface-variant">68 g</td>
+<td class="py-3.5 px-6">
+<span class="inline-flex items-center px-2.5 py-1 rounded-full bg-secondary-container/50 text-on-secondary-fixed-variant font-label-sm text-label-sm">Tepat Target</span>
+</td>
+</tr>
+<tr class="hover:bg-surface-container-low/40 transition-colors">
+<td class="py-3.5 px-6 font-medium text-on-surface">13 Mei 2025</td>
+<td class="py-3.5 px-6 font-semibold text-on-surface">2.040 kkal</td>
+<td class="py-3.5 px-6 text-tertiary font-semibold">118 g</td>
+<td class="py-3.5 px-6 text-on-surface-variant">230 g</td>
+<td class="py-3.5 px-6 text-on-surface-variant">64 g</td>
+<td class="py-3.5 px-6">
+<span class="inline-flex items-center px-2.5 py-1 rounded-full bg-tertiary-fixed text-on-tertiary-fixed-variant font-label-sm text-label-sm">Protein Kurang</span>
+</td>
+</tr>
+<tr class="hover:bg-surface-container-low/40 transition-colors">
+<td class="py-3.5 px-6 font-medium text-on-surface">12 Mei 2025</td>
+<td class="py-3.5 px-6 font-semibold text-on-surface">2.110 kkal</td>
+<td class="py-3.5 px-6 text-on-surface">152 g</td>
+<td class="py-3.5 px-6 text-on-surface-variant">218 g</td>
+<td class="py-3.5 px-6 text-on-surface-variant">66 g</td>
+<td class="py-3.5 px-6">
+<span class="inline-flex items-center px-2.5 py-1 rounded-full bg-secondary-container/50 text-on-secondary-fixed-variant font-label-sm text-label-sm">Tepat Target</span>
+</td>
+</tr>
+<tr class="hover:bg-surface-container-low/40 transition-colors">
+<td class="py-3.5 px-6 font-medium text-on-surface">11 Mei 2025</td>
+<td class="py-3.5 px-6 font-semibold text-on-surface">2.280 kkal</td>
+<td class="py-3.5 px-6 text-on-surface">135 g</td>
+<td class="py-3.5 px-6 text-on-surface-variant">260 g</td>
+<td class="py-3.5 px-6 text-on-surface-variant">74 g</td>
+<td class="py-3.5 px-6">
+<span class="inline-flex items-center px-2.5 py-1 rounded-full bg-error-container text-on-error-container font-label-sm text-label-sm">Melebihi Target</span>
+</td>
+</tr>
+<tr class="hover:bg-surface-container-low/40 transition-colors">
+<td class="py-3.5 px-6 font-medium text-on-surface">10 Mei 2025</td>
+<td class="py-3.5 px-6 font-semibold text-on-surface">2.065 kkal</td>
+<td class="py-3.5 px-6 text-tertiary font-semibold">115 g</td>
+<td class="py-3.5 px-6 text-on-surface-variant">238 g</td>
+<td class="py-3.5 px-6 text-on-surface-variant">65 g</td>
+<td class="py-3.5 px-6">
+<span class="inline-flex items-center px-2.5 py-1 rounded-full bg-tertiary-fixed text-on-tertiary-fixed-variant font-label-sm text-label-sm">Protein Kurang</span>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<!-- 4) Kartu 'Catatan Pelatih untuk Budi Santoso' -->
+<section class="bg-surface-container-lowest border border-outline-variant/40 rounded-xl p-6 card-elevation">
+<div class="flex items-center gap-3 mb-4">
+<span class="w-9 h-9 rounded-xl bg-primary-container/15 text-primary flex items-center justify-center">
+<span class="material-symbols-outlined text-[20px]" data-icon="edit_note">edit_note</span>
+</span>
+<div>
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Catatan Pelatih untuk Budi Santoso</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Berikan umpan balik langsung terkait kepatuhan kalori dan asupan protein</p>
+</div>
+</div>
+<form class="space-y-4" id="coach-note-form">
+<textarea class="w-full rounded-xl border border-outline-variant/60 bg-surface-container-low/40 px-4 py-3 font-body-md text-body-md text-on-surface placeholder:text-on-surface-variant/60 focus:border-primary focus:ring-primary/20 transition-all" id="coach-note-input" placeholder="Contoh: Pertahankan asupan kalori di kisaran 2.100 kkal. Tambahkan 1 porsi dada ayam atau whey protein di sore hari untuk memenuhi target 150g protein." rows="3"></textarea>
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+<span class="font-body-sm text-body-sm text-primary hidden" id="note-feedback">
+                Catatan berhasil dikirim ke aplikasi atlet Budi Santoso.
+              </span>
+<button class="sm:ml-auto inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-primary-container text-on-primary font-label-lg text-label-lg hover:bg-primary active:scale-[0.97] transition-all duration-200 shadow-sm" type="submit">
+<span class="material-symbols-outlined text-[18px]" data-icon="send">send</span>
+<span>Kirim Catatan ke Aplikasi Atlet</span>
+</button>
+</div>
+</form>
+</section>
+</main>
+</div>
+</div>
+<script>
+    // 14-day calorie data
+    const chartData = [
+      { day: '1 Mei', kcal: 2050 },
+      { day: '2 Mei', kcal: 2120 },
+      { day: '3 Mei', kcal: 1980 },
+      { day: '4 Mei', kcal: 2090 },
+      { day: '5 Mei', kcal: 2240 },
+      { day: '6 Mei', kcal: 2070 },
+      { day: '7 Mei', kcal: 2010 },
+      { day: '8 Mei', kcal: 2100 },
+      { day: '9 Mei', kcal: 2040 },
+      { day: '10 Mei', kcal: 2065 },
+      { day: '11 Mei', kcal: 2280 },
+      { day: '12 Mei', kcal: 2110 },
+      { day: '13 Mei', kcal: 2040 },
+      { day: '14 Mei', kcal: 2090 }
+    ];
+
+    const barsContainer = document.getElementById('calorie-chart-bars');
+    const minKcal = 1100;
+    const maxKcal = 2600;
+
+    chartData.forEach((item) => {
+      const pct = Math.max(8, Math.min(100, ((item.kcal - minKcal) / (maxKcal - minKcal)) * 100));
+      const isOver = item.kcal > 2150;
+      const barColor = isOver ? 'bg-tertiary-container' : 'bg-primary-container';
+
+      const wrapper = document.createElement('div');
+      wrapper.className = 'group relative flex flex-col items-center justify-end h-full';
+
+      wrapper.innerHTML = `
+        <div class="opacity-0 group-hover:opacity-100 transition-opacity duration-150 absolute -top-9 z-30 px-2 py-1 rounded-lg bg-inverse-surface text-inverse-on-surface font-label-sm text-label-sm whitespace-nowrap pointer-events-none shadow-md">
+          ${item.day}: ${item.kcal.toLocaleString('id-ID')} kkal
+        </div>
+        <div class="w-full max-w-[26px] rounded-t-lg ${barColor} hover:opacity-85 transition-all duration-200" style="height: ${pct}%;"></div>
+        <span class="absolute -bottom-6 font-label-sm text-label-sm text-on-surface-variant whitespace-nowrap">${item.day.split(' ')[0]}</span>
+      `;
+      barsContainer.appendChild(wrapper);
+    });
+
+    // Time range selector interaction
+    document.querySelectorAll('.range-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.range-btn').forEach((b) => {
+          b.classList.remove('bg-primary-container', 'text-on-primary', 'shadow-sm');
+          b.classList.add('text-on-surface-variant');
+        });
+        btn.classList.add('bg-primary-container', 'text-on-primary', 'shadow-sm');
+        btn.classList.remove('text-on-surface-variant');
+      });
+    });
+
+    // Coach note form feedback
+    const noteForm = document.getElementById('coach-note-form');
+    const noteInput = document.getElementById('coach-note-input');
+    const noteFeedback = document.getElementById('note-feedback');
+
+    noteForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      if (noteInput.value.trim().length > 0) {
+        noteFeedback.classList.remove('hidden');
+        noteInput.value = '';
+        setTimeout(() => {
+          noteFeedback.classList.add('hidden');
+        }, 4000);
+      }
+    });
+  </script>
+</body></html>

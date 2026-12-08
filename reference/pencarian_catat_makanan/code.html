@@ -1,0 +1,431 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"><meta content="mobile_tab" name="shell-type"><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"><style>@layer base{html,body{width:100%;margin:0;padding:0;}body{overscroll-behavior-y:none;font-family:'Plus Jakarta Sans',sans-serif;}.pb-safe{padding-bottom:env(safe-area-inset-bottom,0px);}.pt-safe{padding-top:env(safe-area-inset-top,0px);}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { colors: { "surface-container-lowest": "#ffffff", "secondary": "#006c4a", "tertiary-container": "#e29100", "error-container": "#ffdad6", "on-tertiary-container": "#523200", "surface-container-low": "#f0f3ff", "secondary-container": "#82f5c1", "secondary-fixed": "#85f8c4", "surface-container-highest": "#d8e3fb", "surface-variant": "#d8e3fb", "inverse-on-surface": "#ecf1ff", "error": "#ba1a1a", "on-tertiary-fixed-variant": "#653e00", "on-primary-container": "#00422b", "background": "#f9f9ff", "primary-fixed": "#6ffbbe", "primary-fixed-dim": "#4edea3", "surface-container": "#e7eeff", "inverse-primary": "#4edea3", "on-primary-fixed-variant": "#005236", "surface-dim": "#cfdaf2", "surface-bright": "#f9f9ff", "on-surface": "#111c2d", "on-secondary-fixed": "#002114", "on-secondary": "#ffffff", "outline": "#6c7a71", "on-secondary-container": "#00714e", "on-background": "#111c2d", "on-error": "#ffffff", "on-error-container": "#93000a", "tertiary-fixed": "#ffddb8", "tertiary": "#855300", "surface-container-high": "#dee8ff", "on-secondary-fixed-variant": "#005137", "on-primary-fixed": "#002113", "inverse-surface": "#263143", "on-surface-variant": "#3c4a42", "on-tertiary": "#ffffff", "secondary-fixed-dim": "#68dba9", "tertiary-fixed-dim": "#ffb95f", "on-primary": "#ffffff", "outline-variant": "#bbcabf", "on-tertiary-fixed": "#2a1700", "surface-tint": "#006c49", "primary-container": "#10b981", "primary": "#006c49", "surface": "#f9f9ff" }, borderRadius: { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" }, spacing: { "space-md": "1rem", "space-lg": "1.5rem", "gutter": "1rem", "margin": "1rem", "space-xl": "2rem", "space-sm": "0.5rem", "space-xs": "0.25rem" }, fontFamily: { "headline-md": ["Plus Jakarta Sans"], "label-lg": ["Inter"], "display-lg": ["Plus Jakarta Sans"], "display-lg-mobile": ["Plus Jakarta Sans"], "headline-sm": ["Plus Jakarta Sans"], "label-md": ["Inter"], "body-md": ["Plus Jakarta Sans"], "label-sm": ["Inter"], "body-lg": ["Plus Jakarta Sans"], "numeric-stat": ["Plus Jakarta Sans"], "headline-lg": ["Plus Jakarta Sans"], "body-sm": ["Plus Jakarta Sans"] }, fontSize: { "headline-md": ["22px", { "lineHeight": "30px", "letterSpacing": "-0.015em", "fontWeight": "700" }], "label-lg": ["14px", { "lineHeight": "18px", "letterSpacing": "0.01em", "fontWeight": "600" }], "display-lg": ["40px", { "lineHeight": "48px", "letterSpacing": "-0.03em", "fontWeight": "800" }], "display-lg-mobile": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.025em", "fontWeight": "800" }], "headline-sm": ["18px", { "lineHeight": "26px", "letterSpacing": "-0.01em", "fontWeight": "600" }], "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "600" }], "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }], "label-sm": ["10px", { "lineHeight": "14px", "letterSpacing": "0.04em", "fontWeight": "700" }], "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "500" }], "numeric-stat": ["24px", { "lineHeight": "28px", "letterSpacing": "-0.02em", "fontWeight": "800" }], "headline-lg": ["28px", { "lineHeight": "36px", "letterSpacing": "-0.02em", "fontWeight": "700" }], "body-sm": ["13px", { "lineHeight": "18px", "fontWeight": "400" }] } } } };</script><style data-stitch-css-vh="08cd4b111bbde276===
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  ">
+    body {
+      min-height: max(884px, 884px);
+    }
+  </style>
+  </head><body class="bg-surface text-on-surface antialiased flex flex-col min-h-[884px]" data-stitch-vh="min-h-[884px]===min-h-screen"><header class="fixed top-0 w-full z-50 bg-surface/85 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.03)]"><div class="pt-safe"><div class="h-6 px-gutter flex items-center justify-between text-on-surface"><span class="font-label-md text-label-md font-bold tracking-tight">09:41</span><div class="flex items-center gap-1.5"><span class="material-symbols-outlined text-[15px]">signal_cellular_alt</span><span class="material-symbols-outlined text-[15px]">wifi</span><span class="material-symbols-outlined text-[17px]">battery_full</span></div></div><div class="h-16 px-gutter flex items-center justify-between"><div class="flex items-center gap-space-sm"><div class="flex flex-col"><span class="font-headline-sm text-headline-sm text-on-surface font-bold leading-tight">NutriCoach</span><span class="font-label-sm text-label-sm text-on-surface-variant font-semibold uppercase tracking-wider">Search</span></div></div><div class="flex items-center gap-space-sm"><button aria-label="Notifications" class="w-11 h-11 flex items-center justify-center rounded-full text-on-surface-variant hover:text-primary hover:bg-surface-container transition-colors"><span class="material-symbols-outlined text-[22px]">notifications</span></button><div class="w-11 h-11 flex items-center justify-center"><img alt="Profile" class="w-8 h-8 rounded-full object-cover" src="https://lh3.googleusercontent.com/aida/ALJJyrBhUesysUvPlDP0u4_mCE6GzsYLDrTRz-vLFok6eL2-bk3l9MiWZqF0N-AGF72cLyGjB2YUaLw6Q6yXlQcnUGiPU71jUhp_M0LjrA-3VYLRSiftJfoj25WaM59LejwWyOUxgy7RYtxlK5zH34-f8xPniwaetpaeoZplReFDPluydz8_Dik2ZE7chpcSYt9dw73qBKeuSaZRWL0GaxvqImZs8be35Vds8lCCh9by6qcJNXAj4w"></div></div></div></div></header><main class="flex-1 w-full pt-[88px] pb-24 bg-surface"><div class="flex flex-col w-full px-gutter pb-8 gap-space-lg"><!-- Interactive Search Header Section -->
+<div class="flex flex-col gap-space-sm">
+  <div class="relative flex items-center">
+    <div class="absolute left-3.5 flex items-center pointer-events-none text-primary">
+      <span class="material-symbols-outlined text-[22px]">search</span>
+    </div>
+    <input class="w-full h-12 pl-11 pr-24 rounded-xl text-on-surface font-body-md text-body-md focus:outline-none focus:bg-surface-container-highest shadow-sm transition-all duration-200 bg-surface-container-lowest border border-surface-variant" id="foodSearchInput" placeholder="Cari makanan (API Edamam / FatSecret)..." type="text" value="Dada Ayam">
+    <div class="absolute right-2 flex items-center gap-1">
+      <button aria-label="Hapus kata kunci" class="w-8 h-8 rounded-full flex items-center justify-center text-on-surface-variant hover:text-on-surface hover:bg-surface-variant transition-colors" id="clearSearchBtn">
+        <span class="material-symbols-outlined text-[18px]">cancel</span>
+      </button>
+      <button aria-label="Pindai Barcode" class="w-8 h-8 rounded-lg flex items-center justify-center bg-primary/10 text-primary hover:bg-primary/20 transition-colors">
+        <span class="material-symbols-outlined text-[18px]">barcode_scanner</span>
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- Search Results List Section (UC-03) -->
+<div class="flex flex-col gap-space-sm">
+  <div class="flex items-center justify-between">
+    <div class="flex items-center gap-2">
+      <h2 class="font-headline-sm text-headline-sm text-on-surface">Hasil Pencarian API</h2>
+      <span class="px-2 py-0.5 rounded-full bg-secondary-container/40 text-on-secondary-container font-label-sm text-label-sm font-bold">Live Sync</span>
+    </div>
+    <span class="font-label-md text-label-md text-on-surface-variant">3 Ditemukan</span>
+  </div>
+
+  <div class="flex flex-col gap-2.5" id="searchResultsContainer">
+    <!-- Item 1: Dada Ayam Panggang (Selected) -->
+    <div class="food-card cursor-pointer rounded-xl bg-surface-container-lowest p-3.5 shadow-sm hover:shadow-md transition-all duration-200 relative overflow-hidden border-2 border-primary" id="item-1">
+      <div class="absolute top-0 left-0 bottom-0 w-1.5 bg-primary"></div>
+      <div class="flex items-start justify-between gap-2 pl-2">
+        <div class="flex items-center gap-3">
+          <div class="w-14 h-14 rounded-xl overflow-hidden flex-shrink-0 bg-surface-container-high shadow-inner">
+            <img class="w-full h-full object-cover" alt="Dada Ayam Panggang" src="https://lh3.googleusercontent.com/aida/ALJJyrAeWNTfTBt43wZ5fPH47JavW-ltUG-W2_t6qqv59q453UWJUoywCuMhroJnP-yisq6HXt1Bsa_VKjoli6QsZwiES8pD9jFkP7Cq_oSgItTtJMhchnkYusGqKZmvYT4dxa1OJgNtI7-kSGrHHSOuPYr13t8ZTqbDQUmtnColv-H30rnvhbiUeRlykRWmgp85uFvXkh-hhvP8Dma8FSlkpIwGYwr4EgeYst5CZ6VtJo7KI7zeFQ">
+          </div>
+          <div class="flex flex-col min-w-0">
+            <div class="flex flex-wrap items-center gap-1.5 mb-1">
+              <span class="inline-flex items-center gap-0.5 px-2 py-0.5 rounded-full bg-secondary-container text-on-secondary-container font-label-sm text-label-sm font-bold">
+                <span class="material-symbols-outlined text-[12px]">verified</span> Edamam API
+              </span>
+              <span class="inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded-full bg-surface-container-high text-on-surface-variant font-label-sm text-label-sm">
+                <span class="material-symbols-outlined text-[12px]">cached</span> Singgahan Lokal
+              </span>
+            </div>
+            <h3 class="font-headline-sm text-body-lg text-on-surface font-bold truncate">Dada Ayam Panggang (Tanpa Kulit)</h3>
+            <p class="font-label-md text-label-md text-on-surface-variant">Basis Uji: 100g porsi mentah/bersih</p>
+          </div>
+        </div>
+        <div class="flex flex-col items-end flex-shrink-0">
+          <span class="font-numeric-stat text-headline-sm text-primary font-bold">165</span>
+          <span class="font-label-sm text-label-sm text-on-surface-variant -mt-1 font-semibold uppercase">kkal</span>
+          <span class="mt-1 text-[11px] font-bold text-primary flex items-center gap-0.5 bg-primary/10 px-2 py-0.5 rounded-full">Terpilih</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Item 2: Dada Ayam Goreng Tepung -->
+    <div class="food-card cursor-pointer rounded-xl bg-surface-container-lowest p-3.5 shadow-sm hover:shadow-md transition-all duration-200 relative overflow-hidden border border-surface-variant/40" id="item-2">
+      <div class="flex items-start justify-between gap-2">
+        <div class="flex items-center gap-3">
+          <div class="w-14 h-14 rounded-xl overflow-hidden flex-shrink-0 bg-surface-container-high shadow-inner">
+            <img class="w-full h-full object-cover" alt="Dada Ayam Goreng Tepung" src="https://lh3.googleusercontent.com/aida/ALJJyrDwXYmDGTGByAJNNcuJFLiqpMt7aMzF0sHQxVPfLSLiG3AtXPMzbv13PViJmcsTvj2Yh62H0VhsiMAg80moy0NGBptwGpplD-pBxMegR3cUg6dujTigXJLFhKYspLbbGKf6qAVwK4k1epWqdYTkGpQ-L0nVSjKLEj2CkFCldP2yX5g-vX-RwWBUyXN23yoXYI4hgitNUjtZuCdoDZ5tUG_bD566WHSof3NQAN_ieJX0KVRh3Q">
+          </div>
+          <div class="flex flex-col min-w-0">
+            <span class="inline-flex items-center gap-0.5 px-2 py-0.5 rounded-full bg-surface-container-high text-on-surface-variant font-label-sm text-label-sm font-semibold w-max mb-1">
+              FatSecret API
+            </span>
+            <h3 class="font-body-lg text-body-lg text-on-surface font-bold truncate">Dada Ayam Goreng Tepung</h3>
+            <p class="font-label-md text-label-md text-on-surface-variant">Per 100g: P: 22g • K: 11g • L: 14g</p>
+          </div>
+        </div>
+        <div class="flex flex-col items-end flex-shrink-0">
+          <span class="font-numeric-stat text-headline-sm text-on-surface font-bold">260</span>
+          <span class="font-label-sm text-label-sm text-on-surface-variant -mt-1 font-semibold uppercase">kkal</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Item 3: Dada Ayam Rebus Fillet -->
+    <div class="food-card cursor-pointer rounded-xl bg-surface-container-lowest p-3.5 shadow-sm hover:shadow-md transition-all duration-200 relative overflow-hidden border border-surface-variant/40" id="item-3">
+      <div class="flex items-start justify-between gap-2">
+        <div class="flex items-center gap-3">
+          <div class="w-14 h-14 rounded-xl overflow-hidden flex-shrink-0 bg-surface-container-high shadow-inner">
+            <img class="w-full h-full object-cover" alt="Dada Ayam Rebus Fillet" src="https://lh3.googleusercontent.com/aida/ALJJyrCo59XhxR5_m0naMIG7l_MqGzDpizrkGfpnYGP29873RlJaeiEuUKLutc0iuzpAhcZ6FITxBEb2gvmU2UPPU1fkI1ZUn8csUftPDyBkeu_Co8JbbNJcq-qgiFKOH_8l6hsa7S99xVb77Sf8j4sTjCCu6nA4jq68pwm7s538iv16bcjo3g6nM-vZ9ED2r98_MX3N0W6co4-l-OZMNaDzcB8BgbwguxfUZriNUPwYy3v1f9oanA">
+          </div>
+          <div class="flex flex-col min-w-0">
+            <span class="inline-flex items-center gap-0.5 px-2 py-0.5 rounded-full bg-secondary-container/60 text-on-secondary-container font-label-sm text-label-sm font-semibold w-max mb-1">
+              Edamam API
+            </span>
+            <h3 class="font-body-lg text-body-lg text-on-surface font-bold truncate">Dada Ayam Rebus Fillet</h3>
+            <p class="font-label-md text-label-md text-on-surface-variant">Per 100g: P: 32g • K: 0g • L: 2.8g</p>
+          </div>
+        </div>
+        <div class="flex flex-col items-end flex-shrink-0">
+          <span class="font-numeric-stat text-headline-sm text-on-surface font-bold">150</span>
+          <span class="font-label-sm text-label-sm text-on-surface-variant -mt-1 font-semibold uppercase">kkal</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Bottom Sheet Modal Backdrop (Option A: Drawer Modal Overlay) -->
+<div class="fixed inset-0 z-50 bg-inverse-surface/50 backdrop-blur-sm transition-opacity duration-300 flex flex-col justify-end">
+  <!-- Bottom Sheet Container -->
+  <div class="w-full max-h-[751px] rounded-t-3xl shadow-2xl flex flex-col overflow-hidden border-t border-surface-variant/40 animate-in slide-in-from-bottom duration-300 bg-surface-container-lowest" data-stitch-vh="max-h-[751px]===max-h-[85vh]">
+    <!-- Handle Bar -->
+    <div class="w-full flex justify-center pt-3 pb-1 flex-shrink-0 cursor-grab">
+      <div class="w-12 h-1.5 rounded-full bg-on-surface-variant/30"></div>
+    </div>
+
+    <!-- Sheet Header -->
+    <div class="px-gutter pt-1 pb-2 flex items-start justify-between border-b border-surface-variant/40 flex-shrink-0">
+      <div class="flex flex-col pr-2">
+        <div class="flex items-center gap-2 mb-0.5">
+          <span class="inline-flex items-center gap-0.5 px-2 py-0.5 rounded-full bg-secondary-container text-on-secondary-container font-label-sm text-label-sm font-bold">
+            <span class="material-symbols-outlined text-[12px]">verified</span> Edamam API
+          </span>
+          <span class="font-label-sm text-label-sm text-on-surface-variant">100g = 165 kkal</span>
+        </div>
+        <h2 class="font-headline-sm text-headline-sm text-on-surface font-bold leading-tight">Dada Ayam Panggang (Tanpa Kulit)</h2>
+        <div class="flex items-center gap-2 mt-1 text-on-surface-variant font-label-md text-label-md">
+          <span class="text-primary font-bold">P: 31g</span>
+          <span>•</span>
+          <span class="text-tertiary font-bold">K: 0g</span>
+          <span>•</span>
+          <span class="text-on-surface-variant font-bold">L: 3.6g</span>
+        </div>
+      </div>
+      <button aria-label="Tutup Modal" class="w-9 h-9 rounded-full bg-surface-container-high hover:bg-surface-variant flex items-center justify-center text-on-surface-variant hover:text-on-surface transition-colors flex-shrink-0 mt-0.5">
+        <span class="material-symbols-outlined text-[20px]">close</span>
+      </button>
+    </div>
+
+    <!-- Sheet Body / Scrollable Content -->
+    <div class="px-gutter py-3.5 flex flex-col gap-3 overflow-y-auto no-scrollbar pb-6">
+      <!-- Atur Porsi & Waktu Section -->
+      <div class="flex flex-col gap-2.5 bg-surface-container-lowest rounded-2xl p-3.5 shadow-sm border border-surface-variant/30">
+        <div class="flex items-center justify-between">
+          <div class="flex items-center gap-1.5">
+            <div class="w-6 h-6 rounded-lg bg-primary/10 flex items-center justify-center text-primary">
+              <span class="material-symbols-outlined text-[16px]">tune</span>
+            </div>
+            <span class="font-headline-sm text-body-lg text-on-surface font-bold">Atur Porsi &amp; Waktu</span>
+          </div>
+          <span class="font-body-sm text-body-sm text-on-surface-variant">Standar gram (g)</span>
+        </div>
+
+        <!-- Gram Quantity Input Selector -->
+        <div class="flex items-center justify-between rounded-xl px-4 py-2 bg-surface-container-lowest border border-surface-variant/40">
+          <button aria-label="Kurangi 10 gram" class="w-9 h-9 rounded-lg bg-surface-container hover:bg-surface-container-high text-on-surface flex items-center justify-center transition-colors active:scale-95" type="button">
+            <span class="material-symbols-outlined text-[20px]">remove</span>
+          </button>
+          <div class="flex items-baseline gap-1">
+            <span class="font-display-lg-mobile text-display-lg-mobile font-extrabold text-primary leading-none">150</span>
+            <span class="font-headline-sm text-body-lg text-on-surface-variant font-bold">gram</span>
+          </div>
+          <button aria-label="Tambah 10 gram" class="w-9 h-9 rounded-lg bg-surface-container hover:bg-surface-container-high text-on-surface flex items-center justify-center transition-colors active:scale-95" type="button">
+            <span class="material-symbols-outlined text-[20px]">add</span>
+          </button>
+        </div>
+
+        <!-- Quick Preset Chips -->
+        <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar">
+          <button class="px-3 py-1.5 rounded-lg bg-surface-container-low hover:bg-surface-container text-on-surface font-label-md text-label-md font-semibold transition-all" type="button">100g</button>
+          <button class="px-3 py-1.5 rounded-lg bg-primary-container text-on-primary font-label-md text-label-md font-bold transition-all shadow-sm" type="button">150g</button>
+          <button class="px-3 py-1.5 rounded-lg bg-surface-container-low hover:bg-surface-container text-on-surface font-label-md text-label-md font-semibold transition-all" type="button">200g</button>
+          <button class="px-2.5 py-1.5 rounded-lg bg-surface-container text-secondary font-label-md text-label-md font-bold transition-all" type="button">+25g</button>
+          <button class="px-2.5 py-1.5 rounded-lg bg-surface-container text-secondary font-label-md text-label-md font-bold transition-all" type="button">+50g</button>
+        </div>
+
+        <!-- Meal Timing Row -->
+        <div class="flex items-center justify-between pt-2 border-t border-surface-variant/40">
+          <div class="flex flex-col">
+            <div class="flex items-center gap-1.5 text-on-surface font-label-md text-label-md font-bold">
+              <span>Waktu Makan</span>
+            </div>
+            <span class="inline-flex items-center gap-1 mt-0.5 text-secondary font-label-sm text-label-sm font-semibold">
+              <span class="material-symbols-outlined text-[13px]">auto_awesome</span> Otomatis: Makan Siang
+            </span>
+          </div>
+          <div class="inline-flex items-center rounded-xl bg-surface-container-low px-3 h-10 shadow-sm border border-surface-variant/30 gap-2">
+            <span class="material-symbols-outlined text-[18px] text-primary flex-shrink-0">schedule</span>
+            <span class="font-headline-sm text-body-md text-on-surface font-bold tracking-wide">12:30</span>
+            <span class="font-label-sm text-label-sm text-on-surface-variant font-bold pl-2 border-l border-surface-variant flex-shrink-0">WIB</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Live Calculation Dynamic Card -->
+      <div class="relative overflow-hidden rounded-2xl from-surface-container-low via-surface-container to-surface-container-high p-3.5 shadow-sm border border-surface-variant/40 bg-surface-container-lowest">
+        <div class="flex items-center justify-between mb-2.5">
+          <div class="flex items-center gap-1.5">
+            <span class="w-2.5 h-2.5 rounded-full bg-secondary"></span>
+            <span class="font-headline-sm text-body-md text-on-surface font-bold">Hasil Kalkulasi Otomatis</span>
+          </div>
+          <span class="px-2 py-0.5 rounded-full bg-surface-container-lowest text-primary font-label-sm text-label-sm font-extrabold shadow-sm">Porsi: 150g</span>
+        </div>
+
+        <!-- Calories Row -->
+        <div class="flex justify-between p-3 rounded-xl bg-surface-container-lowest shadow-sm mb-2.5 items-center">
+          <div class="flex flex-col">
+            <span class="font-headline-sm text-body-lg text-on-surface font-bold tracking-tight">Total Energi</span>
+            
+          </div>
+          <div class="flex items-baseline gap-1 text-right">
+            <span class="font-display-lg-mobile text-display-lg-mobile text-primary font-black tracking-tight leading-none">248</span>
+            <span class="font-headline-sm text-body-lg text-on-surface font-bold">kkal</span>
+          </div>
+        </div>
+
+        <!-- Macro 3-Cols -->
+        <div class="grid grid-cols-3 gap-2">
+          <div class="bg-surface-container-lowest rounded-xl p-2.5 flex flex-col justify-between shadow-sm">
+            <div class="flex items-center justify-between mb-1">
+              <span class="font-label-sm text-label-sm text-on-surface-variant font-bold">Protein</span>
+              <span class="w-2 h-2 rounded-full bg-primary"></span>
+            </div>
+            <div>
+              <span class="font-numeric-stat text-body-lg text-on-surface font-extrabold">46.5</span>
+              <span class="font-label-sm text-label-sm text-on-surface-variant">g</span>
+            </div>
+            <div class="w-full h-1.5 bg-surface-container-high rounded-full mt-1.5 overflow-hidden">
+              <div class="w-4/5 h-full bg-primary rounded-full"></div>
+            </div>
+          <div class="flex justify-between items-center mt-1 text-[10px] text-on-surface-variant font-medium"><span>31% harian</span></div></div>
+
+          <div class="bg-surface-container-lowest rounded-xl p-2.5 flex flex-col justify-between shadow-sm">
+            <div class="flex items-center justify-between mb-1">
+              <span class="font-label-sm text-label-sm text-on-surface-variant font-bold">Karbo</span>
+              <span class="w-2 h-2 rounded-full bg-tertiary-container"></span>
+            </div>
+            <div>
+              <span class="font-numeric-stat text-body-lg text-on-surface font-extrabold">0</span>
+              <span class="font-label-sm text-label-sm text-on-surface-variant">g</span>
+            </div>
+            <div class="w-full h-1.5 bg-surface-container-high rounded-full mt-1.5 overflow-hidden">
+              <div class="w-0 h-full bg-tertiary-container rounded-full"></div>
+            </div>
+          <div class="flex justify-between items-center mt-1 text-[10px] text-on-surface-variant font-medium"><span>0% harian</span></div></div>
+
+          <div class="bg-surface-container-lowest rounded-xl p-2.5 flex flex-col justify-between shadow-sm">
+            <div class="flex items-center justify-between mb-1">
+              <span class="font-label-sm text-label-sm text-on-surface-variant font-bold">Lemak</span>
+              <span class="w-2 h-2 rounded-full bg-on-surface-variant"></span>
+            </div>
+            <div>
+              <span class="font-numeric-stat text-body-lg text-on-surface font-extrabold">5.4</span>
+              <span class="font-label-sm text-label-sm text-on-surface-variant">g</span>
+            </div>
+            <div class="w-full h-1.5 bg-surface-container-high rounded-full mt-1.5 overflow-hidden">
+              <div class="w-1/4 h-full bg-on-surface-variant rounded-full"></div>
+            </div>
+          <div class="flex justify-between items-center mt-1 text-[10px] text-on-surface-variant font-medium"><span>8% harian</span></div></div>
+        </div>
+      </div>
+
+      <!-- Action Button inside Modal -->
+      <div class="flex flex-col gap-1.5 pt-1">
+        <button class="w-full h-13 py-3 rounded-xl bg-primary text-on-primary font-headline-sm text-headline-sm font-bold flex items-center justify-between px-space-md shadow-lg shadow-primary/25 hover:bg-on-primary-container active:scale-[0.98] transition-all duration-200" id="saveLogBtn" type="button">
+          <div class="flex items-center gap-2"><span>Simpan ke Log Harian</span></div>
+          <div class="flex items-center gap-1.5 py-1 px-2.5 rounded-lg bg-surface-container-lowest/20 backdrop-blur-sm">
+            <span class="font-numeric-stat text-body-lg font-extrabold">+248</span>
+            <span class="font-label-sm text-label-sm font-medium uppercase">KKAL</span>
+          </div>
+        </button>
+        <p class="font-body-sm text-[12px] text-center text-on-surface-variant">
+          Porsi langsung disinkronkan ke akumulasi sisa kuota kalori hari ini.
+        </p>
+      </div>
+    </div>
+  </div>
+</div></div>
+<script>
+  // State Management for Food Item and Portion
+  let currentFood = {
+    id: 1,
+    name: "Dada Ayam Panggang (Tanpa Kulit)",
+    cal100: 165,
+    pro100: 31,
+    carb100: 0,
+    fat100: 3.6
+  };
+
+  const portionInput = document.getElementById('portionWeightInput');
+  const calcCalories = document.getElementById('calcCalories');
+  const calcProtein = document.getElementById('calcProtein');
+  const calcCarbs = document.getElementById('calcCarbs');
+  const calcFat = document.getElementById('calcFat');
+  const displayPortionTag = document.getElementById('displayPortionTag');
+  const selectedFoodTitle = document.getElementById('selectedFoodTitle');
+  const btnCalorieSummary = document.getElementById('btnCalorieSummary');
+  const saveToast = document.getElementById('saveToast');
+  const toastMessageDetail = document.getElementById('toastMessageDetail');
+  const mealTypeSelect = document.getElementById('mealTypeSelect');
+
+  // Math Model: N_log = (W / 100) * N_100 (Bab 3.3)
+  function recalculateNutrients() {
+    let weight = parseFloat(portionInput.value);
+    if (isNaN(weight) || weight <= 0) {
+      weight = 100;
+    }
+
+    const factor = weight / 100;
+    const totalCal = Math.round(factor * currentFood.cal100);
+    const totalPro = (factor * currentFood.pro100).toFixed(1);
+    const totalCarb = (factor * currentFood.carb100).toFixed(1);
+    const totalFat = (factor * currentFood.fat100).toFixed(1);
+
+    calcCalories.textContent = totalCal;
+    calcProtein.textContent = parseFloat(totalPro); // trims .0 if integer
+    calcCarbs.textContent = parseFloat(totalCarb);
+    calcFat.textContent = parseFloat(totalFat);
+    displayPortionTag.textContent = `Porsi: ${weight}g`;
+    btnCalorieSummary.textContent = `+${totalCal}`;
+    selectedFoodTitle.textContent = currentFood.name;
+  }
+
+  function adjustGrams(amount) {
+    let val = parseInt(portionInput.value, 10) || 100;
+    val = Math.max(10, Math.min(2000, val + amount));
+    portionInput.value = val;
+    updateChipStyles(val);
+    recalculateNutrients();
+  }
+
+  function setGrams(val) {
+    portionInput.value = val;
+    updateChipStyles(val);
+    recalculateNutrients();
+  }
+
+  function addGrams(val) {
+    let current = parseInt(portionInput.value, 10) || 100;
+    portionInput.value = current + val;
+    updateChipStyles(current + val);
+    recalculateNutrients();
+  }
+
+  function updateChipStyles(val) {
+    document.querySelectorAll('.chip-btn').forEach(btn => {
+      if (btn.textContent.trim() === `${val}g`) {
+        btn.className = "chip-btn active-chip px-3 py-1.5 rounded-lg bg-primary-container text-on-primary font-label-md text-label-md font-semibold transition-all shadow-sm";
+      } else if (!btn.textContent.includes('+')) {
+        btn.className = "chip-btn px-3 py-1.5 rounded-lg bg-surface-container-low hover:bg-surface-container text-on-surface font-label-md text-label-md font-semibold transition-all";
+      }
+    });
+  }
+
+  function selectFoodItem(id) {
+    const card = document.getElementById(`item-${id}`);
+    if (!card) return;
+
+    // Reset old borders/styles visually
+    document.querySelectorAll('.food-card').forEach(el => {
+      el.classList.remove('shadow-md', 'bg-surface-container-lowest');
+      el.classList.add('shadow-sm', 'bg-surface-container-lowest');
+      const bar = el.querySelector('.w-1\\.5');
+      if (bar) bar.remove();
+    });
+
+    // Add active bar indicator
+    const indicator = document.createElement('div');
+    indicator.className = "absolute top-0 left-0 bottom-0 w-1.5 bg-primary";
+    card.prepend(indicator);
+    card.classList.add('shadow-md');
+
+    // Parse attributes
+    currentFood = {
+      id: id,
+      name: card.getAttribute('data-name'),
+      cal100: parseFloat(card.getAttribute('data-cal')),
+      pro100: parseFloat(card.getAttribute('data-pro')),
+      carb100: parseFloat(card.getAttribute('data-carb')),
+      fat100: parseFloat(card.getAttribute('data-fat'))
+    };
+
+    recalculateNutrients();
+  }
+
+  function handleSaveFoodLog() {
+    const weight = portionInput.value;
+    const meal = mealTypeSelect.value;
+    toastMessageDetail.textContent = `${weight}g ${currentFood.name} masuk ke ${meal}`;
+    
+    // Show toast
+    saveToast.classList.remove('translate-y-32', 'opacity-0', 'pointer-events-none');
+    saveToast.classList.add('translate-y-0', 'opacity-100');
+
+    // Haptic/Button Bounce
+    const btn = document.getElementById('saveLogBtn');
+    btn.classList.add('scale-95');
+    setTimeout(() => btn.classList.remove('scale-95'), 150);
+
+    // Auto dismiss
+    setTimeout(dismissToast, 3500);
+  }
+
+  function dismissToast() {
+    saveToast.classList.add('translate-y-32', 'opacity-0', 'pointer-events-none');
+    saveToast.classList.remove('translate-y-0', 'opacity-100');
+  }
+
+  // Interactive Search input clearing
+  document.getElementById('clearSearchBtn').addEventListener('click', () => {
+    const input = document.getElementById('foodSearchInput');
+    input.value = '';
+    input.focus();
+  });
+
+  portionInput.addEventListener('input', recalculateNutrients);
+
+  // Initialize
+  recalculateNutrients();
+</script></main><nav class="fixed bottom-0 w-full z-50 pb-safe bg-surface/90 backdrop-blur-xl shadow-[0_-2px_12px_rgba(0,0,0,0.04)]" data-active-classes="text-primary bg-secondary-container/30 font-semibold"><div class="h-16 px-space-md flex items-center justify-around"><a class="flex flex-col items-center justify-center min-w-[72px] h-12 px-space-xs rounded-xl text-on-surface-variant hover:text-primary transition-all duration-200" data-path="dashboard" href="#"><span class="material-symbols-outlined text-[24px]">dashboard</span><span class="font-label-sm text-label-sm mt-0.5">Beranda</span></a><a aria-current="page" class="flex flex-col items-center justify-center min-w-[72px] h-12 px-space-xs rounded-xl transition-all duration-200 text-primary bg-secondary-container/30 font-semibold" data-path="search" href="#"><span class="material-symbols-outlined text-[24px]">search</span><span class="font-label-sm text-label-sm mt-0.5">Cari Makanan</span></a><a class="flex flex-col items-center justify-center min-w-[72px] h-12 px-space-xs rounded-xl text-on-surface-variant hover:text-primary transition-all duration-200" data-path="settings" href="#"><span class="material-symbols-outlined text-[24px]">settings</span><span class="font-label-sm text-label-sm mt-0.5">Pengaturan</span></a></div></nav>
+
+
+
+</body></html>

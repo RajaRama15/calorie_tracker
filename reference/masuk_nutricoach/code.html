@@ -1,0 +1,195 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"><meta content="mobile_blank" name="shell-type"><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"><style>@layer base{html,body{width:100%;margin:0;padding:0;}body{overscroll-behavior-y:none;font-family:'Plus Jakarta Sans',sans-serif;}.pb-safe{padding-bottom:env(safe-area-inset-bottom,0px);}.pt-safe{padding-top:env(safe-area-inset-top,0px);}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { colors: { "surface-container-lowest": "#ffffff", "secondary": "#006c4a", "tertiary-container": "#e29100", "error-container": "#ffdad6", "on-tertiary-container": "#523200", "surface-container-low": "#f0f3ff", "secondary-container": "#82f5c1", "secondary-fixed": "#85f8c4", "surface-container-highest": "#d8e3fb", "surface-variant": "#d8e3fb", "inverse-on-surface": "#ecf1ff", "error": "#ba1a1a", "on-tertiary-fixed-variant": "#653e00", "on-primary-container": "#00422b", "background": "#f9f9ff", "primary-fixed": "#6ffbbe", "primary-fixed-dim": "#4edea3", "surface-container": "#e7eeff", "inverse-primary": "#4edea3", "on-primary-fixed-variant": "#005236", "surface-dim": "#cfdaf2", "surface-bright": "#f9f9ff", "on-surface": "#111c2d", "on-secondary-fixed": "#002114", "on-secondary": "#ffffff", "outline": "#6c7a71", "on-secondary-container": "#00714e", "on-background": "#111c2d", "on-error": "#ffffff", "on-error-container": "#93000a", "tertiary-fixed": "#ffddb8", "tertiary": "#855300", "surface-container-high": "#dee8ff", "on-secondary-fixed-variant": "#005137", "on-primary-fixed": "#002113", "inverse-surface": "#263143", "on-surface-variant": "#3c4a42", "on-tertiary": "#ffffff", "secondary-fixed-dim": "#68dba9", "tertiary-fixed-dim": "#ffb95f", "on-primary": "#ffffff", "outline-variant": "#bbcabf", "on-tertiary-fixed": "#2a1700", "surface-tint": "#006c49", "primary-container": "#10b981", "primary": "#006c49", "surface": "#f9f9ff" }, borderRadius: { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" }, spacing: { "space-md": "1rem", "space-lg": "1.5rem", "gutter": "1rem", "margin": "1rem", "space-xl": "2rem", "space-sm": "0.5rem", "space-xs": "0.25rem" }, fontFamily: { "headline-md": ["Plus Jakarta Sans"], "label-lg": ["Inter"], "display-lg": ["Plus Jakarta Sans"], "display-lg-mobile": ["Plus Jakarta Sans"], "headline-sm": ["Plus Jakarta Sans"], "label-md": ["Inter"], "body-md": ["Plus Jakarta Sans"], "label-sm": ["Inter"], "body-lg": ["Plus Jakarta Sans"], "numeric-stat": ["Plus Jakarta Sans"], "headline-lg": ["Plus Jakarta Sans"], "body-sm": ["Plus Jakarta Sans"] }, fontSize: { "headline-md": ["22px", { "lineHeight": "30px", "letterSpacing": "-0.015em", "fontWeight": "700" }], "label-lg": ["14px", { "lineHeight": "18px", "letterSpacing": "0.01em", "fontWeight": "600" }], "display-lg": ["40px", { "lineHeight": "48px", "letterSpacing": "-0.03em", "fontWeight": "800" }], "display-lg-mobile": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.025em", "fontWeight": "800" }], "headline-sm": ["18px", { "lineHeight": "26px", "letterSpacing": "-0.01em", "fontWeight": "600" }], "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "600" }], "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }], "label-sm": ["10px", { "lineHeight": "14px", "letterSpacing": "0.04em", "fontWeight": "700" }], "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "500" }], "numeric-stat": ["24px", { "lineHeight": "28px", "letterSpacing": "-0.02em", "fontWeight": "800" }], "headline-lg": ["28px", { "lineHeight": "36px", "letterSpacing": "-0.02em", "fontWeight": "700" }], "body-sm": ["13px", { "lineHeight": "18px", "fontWeight": "400" }] } } } };</script></head><body class="bg-surface text-on-surface antialiased flex flex-col min-h-[884px] pt-safe pb-safe" data-stitch-vh="min-h-[884px]===min-h-screen"><main class="flex-1 w-full bg-surface"><div class="flex flex-col w-full px-gutter pb-space-xl">
+<!-- Top Ambient Glow Decorator -->
+<div class="relative w-full overflow-hidden flex justify-center -mb-8 pointer-events-none">
+<div class="w-64 h-32 bg-primary/10 rounded-full blur-3xl"></div>
+</div>
+<!-- Brand Header Section -->
+<header class="flex flex-col items-center text-center mt-space-sm mb-space-lg relative z-10">
+<div class="relative flex items-center justify-center mb-space-md group">
+<div class="absolute inset-0 bg-primary-container/20 rounded-2xl blur-lg transition-transform duration-300 group-hover:scale-110"></div>
+<div class="relative w-16 h-16 rounded-2xl shadow-sm overflow-hidden flex items-center justify-center">
+<svg aria-label="NutriCoach App Logo" class="w-full h-full" role="img" viewBox="20 20 160 160" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="nutriLogoGrad" x1="0%" x2="100%" y1="0%" y2="100%"><stop offset="0%" stop-color="#10b981"></stop><stop offset="100%" stop-color="#059669"></stop></linearGradient></defs><rect fill="url(#nutriLogoGrad)" height="160" rx="40" width="160" x="20" y="20"></rect><path d="M62 138 V62 H80 L118 112 V62 H138 V138 H120 L82 88 V138 H62 Z" fill="#ffffff"></path><path d="M138 48 C152 48 160 56 160 70 C146 70 138 62 138 48 Z" fill="#a7f3d0"></path></svg>
+</div>
+</div>
+<h1 class="font-headline-lg text-headline-lg text-on-surface tracking-tight">Masuk ke NutriCoach</h1>
+<p class="font-body-md text-body-md text-on-surface-variant mt-1.5 max-w-xs">
+      Lanjutkan progres nutrisi dan kebugaranmu bersama pelatih terpercaya.
+    </p>
+<!-- Role Badge Indicator (RBAC UC-01 Preview) -->
+<div class="inline-flex items-center gap-1.5 mt-3 px-3 py-1 bg-surface-container-low rounded-full">
+<span class="material-symbols-outlined text-primary text-sm" style="font-variation-settings: &#39;FILL&#39; 1;">shield_person</span>
+<span class="font-label-md text-label-md text-primary font-semibold">Portal Akses Klien &amp; Pelatih</span>
+</div>
+</header>
+<!-- Login Card Form Wrapper -->
+<div class="w-full bg-surface-container-lowest rounded-2xl p-space-lg shadow-sm">
+<form class="flex flex-col gap-space-md" id="nutri-login-form" onsubmit="event.preventDefault(); handleLoginSubmit();">
+<!-- Username / Email Input -->
+<div class="flex flex-col gap-1.5">
+<label class="font-label-lg text-label-lg text-on-surface font-semibold flex items-center justify-between" for="identity-input">
+<span>Username atau Email</span>
+<span class="font-label-sm text-label-sm text-outline font-normal">Wajib diisi</span>
+</label>
+<div class="relative flex items-center group">
+<div class="absolute left-3.5 flex items-center pointer-events-none text-on-surface-variant transition-colors group-focus-within:text-primary">
+<span class="material-symbols-outlined text-xl">alternate_email</span>
+</div>
+<input autocomplete="username" class="w-full h-12 pl-11 pr-4 bg-surface-container-low text-on-surface font-body-lg text-body-lg rounded-xl outline-none focus:bg-surface-container-lowest focus:ring-0 focus:shadow-md transition-all duration-200" id="identity-input" placeholder="Masukkan username atau email" required type="text" value="budi.santoso@gmail.com">
+</div>
+</div>
+<!-- Password Input -->
+<div class="flex flex-col gap-1.5">
+<label class="font-label-lg text-label-lg text-on-surface font-semibold" for="password-input">
+          Kata Sandi
+        </label>
+<div class="relative flex items-center group">
+<div class="absolute left-3.5 flex items-center pointer-events-none text-on-surface-variant transition-colors group-focus-within:text-primary">
+<span class="material-symbols-outlined text-xl">lock</span>
+</div>
+<input autocomplete="current-password" class="w-full h-12 pl-11 pr-12 bg-surface-container-low text-on-surface font-body-lg text-body-lg rounded-xl outline-none focus:bg-surface-container-lowest focus:shadow-md transition-all duration-200" id="password-input" placeholder="Minimal 8 karakter" required type="password">
+<button aria-label="Tampilkan atau sembunyikan kata sandi" class="absolute right-2.5 w-8 h-8 flex items-center justify-center text-outline hover:text-on-surface focus:outline-none transition-colors" id="toggle-pwd-btn" onclick="togglePasswordVisibility()" type="button">
+<span class="material-symbols-outlined text-xl" id="pwd-icon">visibility</span>
+</button>
+</div>
+</div>
+<!-- Options: Remember Me & Forgot Password -->
+<div class="flex items-center justify-between pt-0.5">
+<label class="flex items-center gap-2 cursor-pointer select-none">
+<input checked class="w-4 h-4 rounded text-primary focus:ring-0 accent-primary cursor-pointer" id="remember-me" type="checkbox">
+<span class="font-body-sm text-body-sm text-on-surface-variant font-medium">Ingat Saya</span>
+</label>
+<a class="font-label-md text-label-md text-secondary hover:text-primary font-bold transition-colors inline-flex items-center gap-0.5" href="#lupa-password">
+<span>Lupa Password?</span>
+</a>
+</div>
+<!-- Submit Primary Button -->
+<button class="w-full h-12 mt-2 bg-primary-container text-on-primary font-label-lg text-label-lg rounded-xl font-bold flex items-center justify-center gap-2 shadow-sm hover:brightness-105 active:scale-[0.98] transition-all duration-200" id="btn-login-submit" type="submit">
+<span>Masuk Sekarang</span>
+<span class="material-symbols-outlined text-lg transition-transform duration-200 group-hover:translate-x-1" id="submit-icon">arrow_forward</span>
+</button>
+</form>
+<!-- Divider -->
+<div class="relative flex items-center justify-center my-space-md">
+<div class="w-full h-px bg-surface-container-highest"></div>
+<span class="absolute px-3 bg-surface-container-lowest font-label-md text-label-md text-outline">
+        atau masuk dengan
+      </span>
+</div>
+<!-- Social Authentication Grid -->
+<div class="grid grid-cols-2 gap-3">
+<!-- Google Auth Button -->
+<button class="h-11 bg-surface-container-low hover:bg-surface-container active:scale-[0.98] text-on-surface rounded-xl flex items-center justify-center gap-2.5 font-label-md text-label-md font-semibold transition-all" onclick="triggerOAuth(&#39;Google&#39;)" type="button">
+<svg class="w-4 h-4" fill="none" viewBox="0 0 24 24">
+<path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"></path>
+<path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"></path>
+<path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.06H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.94l2.85-2.22.81-.63z" fill="#FBBC05"></path>
+<path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.06l3.66 2.84c.87-2.6 3.3-4.52 6.16-4.52z" fill="#EA4335"></path>
+</svg>
+<span>Google</span>
+</button>
+<!-- Apple Auth Button -->
+<button class="h-11 bg-surface-container-low hover:bg-surface-container active:scale-[0.98] text-on-surface rounded-xl flex items-center justify-center gap-2 font-label-md text-label-md font-semibold transition-all" onclick="triggerOAuth(&#39;Apple&#39;)" type="button">
+<svg class="w-4 h-4 fill-current text-on-surface" viewBox="0 0 170 170">
+<path d="M150.37 130.25c-2.45 5.66-5.35 10.87-8.71 15.66-4.58 6.53-8.33 11.05-11.22 13.56-4.48 4.12-9.28 6.23-14.42 6.35-3.69 0-8.14-1.05-13.32-3.18-5.19-2.12-9.97-3.17-14.34-3.17-4.58 0-9.49 1.05-14.75 3.17-5.26 2.13-9.5 3.24-12.74 3.35-4.35.13-9.16-1.9-14.42-6.08-3.69-3.08-7.73-7.97-12.14-14.67-6.07-9.23-10.74-19.86-14-31.9-3.26-12.04-4.89-23.47-4.89-34.3 0-14.07 3.51-26.06 10.54-35.98 7.02-9.92 16.02-14.99 26.99-15.22 5.06 0 10.64 1.34 16.74 4.02 6.1 2.68 10.15 4.07 12.15 4.17 1.63 0 5.86-1.45 12.69-4.35 6.83-2.9 12.87-4.22 18.12-3.96 13.9.72 24.64 5.75 32.22 15.1-12.17 7.4-18.15 17.57-17.93 30.52.22 10.15 4.17 18.73 11.87 25.75 4.79 4.35 10.37 7.46 16.74 9.35-2.6 7.62-5.75 15.34-9.45 23.16zM119.22 31.05c0-7.18 2.61-14.15 7.83-20.91 5.22-6.76 11.66-10.84 19.32-12.24.43 1.3.65 2.61.65 3.92 0 7.28-2.72 14.37-8.15 21.26-5.43 6.89-11.98 10.9-19.65 12.04-.22-1.3-.33-2.61-.33-3.92z"></path>
+</svg>
+<span>Apple ID</span>
+</button>
+</div>
+</div>
+<!-- Registration Invitation & Referral Coach Hook -->
+<div class="flex flex-col items-center gap-space-md mt-space-lg text-center">
+<!-- Sign Up Callout -->
+<p class="font-body-md text-body-md text-on-surface-variant">
+      Belum memiliki akun?
+      <a class="font-label-lg text-label-lg text-secondary hover:text-primary font-bold ml-1 inline-flex items-center gap-0.5" href="#daftar-klien">
+<span>Daftar Klien Baru</span>
+<span class="material-symbols-outlined text-sm">open_in_new</span>
+</a>
+</p>
+<!-- Interactive Referral Connect Pill -->
+<a class="group w-full max-w-sm bg-surface-container-low hover:bg-surface-container active:scale-[0.99] rounded-xl p-3 flex items-center justify-between text-left transition-all duration-200" href="#hubungkan-pelatih">
+<div class="flex items-center gap-3">
+<div class="w-9 h-9 rounded-lg bg-secondary-container flex items-center justify-center text-on-secondary-container shrink-0">
+<span class="material-symbols-outlined text-lg" style="font-variation-settings: &#39;FILL&#39; 1;">sports_score</span>
+</div>
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm text-secondary font-bold uppercase tracking-wider">Undangan Pelatih</span>
+<span class="font-body-sm text-body-sm text-on-surface font-medium">Punya kode referral pelatih?</span>
+</div>
+</div>
+<div class="flex items-center text-secondary group-hover:translate-x-0.5 transition-transform">
+<span class="font-label-md text-label-md font-bold mr-0.5">Hubungkan</span>
+<span class="material-symbols-outlined text-base">chevron_right</span>
+</div>
+</a>
+<!-- Security & Compliance Footnote -->
+<div class="flex items-center justify-center gap-1.5 text-outline text-center mt-space-xs">
+<span class="material-symbols-outlined text-sm">lock_clock</span>
+<span class="font-label-sm text-label-sm">Autentikasi Aman &amp; Terenkripsi End-to-End NutriCloud™</span>
+</div>
+</div>
+</div>
+<script>
+  function togglePasswordVisibility() {
+    const pwdInput = document.getElementById('password-input');
+    const pwdIcon = document.getElementById('pwd-icon');
+    if (!pwdInput || !pwdIcon) return;
+
+    if (pwdInput.type === 'password') {
+      pwdInput.type = 'text';
+      pwdIcon.textContent = 'visibility_off';
+    } else {
+      pwdInput.type = 'password';
+      pwdIcon.textContent = 'visibility';
+    }
+  }
+
+  function handleLoginSubmit() {
+    const btn = document.getElementById('btn-login-submit');
+    const icon = document.getElementById('submit-icon');
+    if (!btn) return;
+
+    // Micro-interaction: Loading feedback state
+    btn.disabled = true;
+    btn.classList.add('opacity-90', 'cursor-wait');
+    btn.innerHTML = `
+      <span class="inline-block animate-spin mr-2">
+        <span class="material-symbols-outlined text-lg">progress_activity</span>
+      </span>
+      <span>Memverifikasi Akun...</span>
+    `;
+
+    setTimeout(() => {
+      btn.innerHTML = `
+        <span class="material-symbols-outlined text-lg">check_circle</span>
+        <span>Berhasil Masuk!</span>
+      `;
+      btn.classList.remove('bg-primary-container');
+      btn.classList.add('bg-secondary');
+      setTimeout(() => {
+        btn.disabled = false;
+        btn.classList.remove('opacity-90', 'cursor-wait', 'bg-secondary');
+        btn.classList.add('bg-primary-container');
+        btn.innerHTML = `
+          <span>Masuk Sekarang</span>
+          <span class="material-symbols-outlined text-lg" id="submit-icon">arrow_forward</span>
+        `;
+      }, 1500);
+    }, 900);
+  }
+
+  function triggerOAuth(provider) {
+    const toast = document.createElement('div');
+    toast.className = 'fixed bottom-6 left-1/2 -translate-x-1/2 bg-inverse-surface text-inverse-on-surface px-4 py-2.5 rounded-full font-label-md text-label-md shadow-lg flex items-center gap-2 z-50 animate-bounce';
+    toast.innerHTML = `<span class="material-symbols-outlined text-sm">info</span> Menghubungkan ke ${provider}...`;
+    document.body.appendChild(toast);
+    setTimeout(() => {
+      toast.remove();
+    }, 2200);
+  }
+</script></main>
+
+
+
+</body></html>

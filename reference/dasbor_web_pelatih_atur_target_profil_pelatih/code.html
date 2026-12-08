@@ -1,0 +1,410 @@
+<!DOCTYPE html><html lang="id"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>NutriCoach — Atur Target &amp; Profil Pelatih</title>
+<link href="https://fonts.googleapis.com" rel="preconnect">
+<link crossorigin href="https://fonts.gstatic.com" rel="preconnect">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "surface-variant": "#d8e3fb",
+            "inverse-primary": "#4edea3",
+            "background": "#f9f9ff",
+            "on-primary-fixed-variant": "#005236",
+            "surface-container-lowest": "#ffffff",
+            "on-secondary-fixed": "#002114",
+            "tertiary": "#855300",
+            "on-surface-variant": "#3c4a42",
+            "on-error": "#ffffff",
+            "on-secondary": "#ffffff",
+            "on-primary-container": "#00422b",
+            "inverse-on-surface": "#ecf1ff",
+            "on-surface": "#111c2d",
+            "inverse-surface": "#263143",
+            "on-background": "#111c2d",
+            "surface-container-high": "#dee8ff",
+            "error-container": "#ffdad6",
+            "secondary-container": "#82f5c1",
+            "surface-container-low": "#f0f3ff",
+            "tertiary-fixed-dim": "#ffb95f",
+            "outline-variant": "#bbcabf",
+            "secondary-fixed": "#85f8c4",
+            "surface-container": "#e7eeff",
+            "on-tertiary": "#ffffff",
+            "surface": "#f9f9ff",
+            "secondary": "#006c4a",
+            "tertiary-container": "#e29100",
+            "error": "#ba1a1a",
+            "primary-container": "#10b981",
+            "primary-fixed": "#6ffbbe",
+            "surface-container-highest": "#d8e3fb",
+            "on-secondary-fixed-variant": "#005137",
+            "surface-bright": "#f9f9ff",
+            "on-error-container": "#93000a",
+            "primary-fixed-dim": "#4edea3",
+            "outline": "#6c7a71",
+            "on-primary-fixed": "#002113",
+            "primary": "#006c49",
+            "tertiary-fixed": "#ffddb8",
+            "surface-dim": "#cfdaf2",
+            "surface-tint": "#006c49",
+            "secondary-fixed-dim": "#68dba9",
+            "on-primary": "#ffffff",
+            "on-tertiary-fixed": "#2a1700",
+            "on-secondary-container": "#00714e",
+            "on-tertiary-fixed-variant": "#653e00",
+            "on-tertiary-container": "#523200"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "space-xs": "0.25rem",
+            "space-sm": "0.5rem",
+            "space-lg": "1.5rem",
+            "space-xl": "2rem",
+            "gutter": "1rem",
+            "margin": "1rem",
+            "space-md": "1rem"
+          },
+          "fontFamily": {
+            "headline-lg": ["Plus Jakarta Sans"],
+            "label-md": ["Inter"],
+            "display-lg": ["Plus Jakarta Sans"],
+            "label-sm": ["Inter"],
+            "body-sm": ["Plus Jakarta Sans"],
+            "display-lg-mobile": ["Plus Jakarta Sans"],
+            "numeric-stat": ["Plus Jakarta Sans"],
+            "label-lg": ["Inter"],
+            "body-md": ["Plus Jakarta Sans"],
+            "headline-sm": ["Plus Jakarta Sans"],
+            "body-lg": ["Plus Jakarta Sans"],
+            "headline-md": ["Plus Jakarta Sans"]
+          },
+          "fontSize": {
+            "headline-lg": ["28px", { "lineHeight": "36px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "600" }],
+            "display-lg": ["40px", { "lineHeight": "48px", "letterSpacing": "-0.03em", "fontWeight": "800" }],
+            "label-sm": ["10px", { "lineHeight": "14px", "letterSpacing": "0.04em", "fontWeight": "700" }],
+            "body-sm": ["13px", { "lineHeight": "18px", "fontWeight": "400" }],
+            "display-lg-mobile": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.025em", "fontWeight": "800" }],
+            "numeric-stat": ["24px", { "lineHeight": "28px", "letterSpacing": "-0.02em", "fontWeight": "800" }],
+            "label-lg": ["14px", { "lineHeight": "18px", "letterSpacing": "0.01em", "fontWeight": "600" }],
+            "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+            "headline-sm": ["18px", { "lineHeight": "26px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "500" }],
+            "headline-md": ["22px", { "lineHeight": "30px", "letterSpacing": "-0.015em", "fontWeight": "700" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 500, 'GRAD' 0, 'opsz' 24;
+    }
+    .card-elevation {
+      box-shadow: 0px 4px 20px -2px rgba(15, 23, 42, 0.05);
+    }
+  </style>
+</head>
+<body class="bg-background text-on-background font-body-md antialiased min-h-[1024px] flex" data-stitch-vh="min-h-[1024px]===min-h-screen">
+<!-- SideNavBar (Docked Left) -->
+<aside class="hidden md:flex flex-col docked left-0 h-[1024px] w-64 shrink-0 sticky top-0 bg-surface-container-low dark:bg-inverse-surface z-30" data-stitch-vh="h-[1024px]===h-screen">
+<div class="flex flex-col justify-between h-full px-4 py-6">
+<!-- Top Section: Brand & Coach Identity -->
+<div class="space-y-6">
+<div class="px-2 flex items-center gap-2.5">
+<svg aria-label="NutriCoach Logo" class="w-9 h-9 rounded-xl shrink-0 shadow-sm" role="img" viewBox="20 20 160 160" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="nutriLogoGrad" x1="0%" x2="100%" y1="0%" y2="100%"><stop offset="0%" stop-color="#10b981"></stop><stop offset="100%" stop-color="#059669"></stop></linearGradient></defs><rect fill="url(#nutriLogoGrad)" height="160" rx="40" width="160" x="20" y="20"></rect><path d="M62 138 V62 H80 L118 112 V62 H138 V138 H120 L82 88 V138 H62 Z" fill="#ffffff"></path><path d="M138 48 C152 48 160 56 160 70 C146 70 138 62 138 48 Z" fill="#a7f3d0"></path></svg>
+<span class="font-headline-md text-headline-md font-extrabold text-primary dark:text-inverse-primary tracking-tight">NutriCoach</span>
+</div>
+<!-- Coach Mini Profile -->
+<div class="flex items-center gap-3 px-3 py-3 rounded-xl bg-surface-container-lowest/80">
+<img alt="Foto profil pelatih Andi Pratama" class="w-10 h-10 rounded-full object-cover shrink-0 bg-surface-container" data-alt="Portrait of an Indonesian male sports nutritionist coach in his early thirties wearing a clean emerald athletic polo shirt in a bright modern performance studio, natural soft lighting, crisp editorial photography style matching a light mode wellness dashboard." src="https://lh3.googleusercontent.com/aida/ALJJyrA_KJb3bYh1a-DITQkQ5j_oASId_KS6PDmOdQvpzYBTVoM477C4SYZJ6SxIVIivVEkpnNRN3I7TkccFVwQft64DVx04lbCKJYdpyaH4AowVWRDaJuK-azeWRHFW3xrzXiXPaw5zgY66ClRnUdtGIHHvr8fXI3A0Ou6IcMM08rt8LbrGeZo22Gs4wcA6eo0pRFjB5g4Tmo8NkFXkiljjdgOBftBTrQ2kap3YPP8W6o7yvBBe_Q">
+<div class="min-w-0">
+<p class="font-label-lg text-label-lg text-on-surface truncate">Andi Pratama</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant truncate">Pelatih NutriCoach</p>
+</div>
+</div>
+<!-- Navigation Tabs -->
+<nav aria-label="Navigasi Utama" class="space-y-1.5">
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-on-surface-variant dark:text-surface-variant hover:bg-surface-container dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-inverse-on-surface active:scale-[0.97] transition-all duration-200 font-label-lg text-label-lg" href="#">
+<span class="material-symbols-outlined text-[20px]">groups</span>
+<span>Ringkasan &amp; Daftar Atlet</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-on-surface-variant dark:text-surface-variant hover:bg-surface-container dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-inverse-on-surface active:scale-[0.97] transition-all duration-200 font-label-lg text-label-lg" href="#">
+<span class="material-symbols-outlined text-[20px]">monitoring</span>
+<span>Analitik Time-Series</span>
+</a>
+<a aria-current="page" class="flex items-center gap-3 px-3 py-2.5 rounded-xl bg-surface-container-lowest text-primary dark:text-inverse-primary font-bold active:scale-[0.97] transition-all duration-200 font-label-lg text-label-lg card-elevation" href="#">
+<span class="material-symbols-outlined text-[20px]" style="font-variation-settings: &#39;FILL&#39; 1;">tune</span>
+<span>Atur Target &amp; Profil Pelatih</span>
+</a>
+</nav>
+</div>
+<!-- Footer Action -->
+<div class="pt-4">
+<button class="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-on-surface-variant dark:text-surface-variant hover:bg-surface-container dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-inverse-on-surface active:scale-[0.97] transition-all duration-200 font-label-lg text-label-lg" type="button">
+<span class="material-symbols-outlined text-[20px]">logout</span>
+<span>Keluar</span>
+</button>
+</div>
+</div>
+</aside>
+<!-- Main Shell -->
+<div class="flex-1 flex flex-col min-w-0">
+<!-- TopNavBar -->
+<header class="flex justify-between items-center w-full px-6 py-3 sticky top-0 z-40 bg-surface-container-lowest/85 dark:bg-inverse-surface/80 backdrop-blur-md shadow-sm dark:shadow-none">
+<div class="flex items-center gap-3">
+<span class="md:hidden font-headline-md text-headline-md font-extrabold text-primary dark:text-inverse-primary">NutriCoach</span>
+<div class="hidden md:flex items-center gap-2 text-on-surface-variant">
+<span class="font-label-md text-label-md text-on-surface-variant">Dasbor Pelatih</span>
+<span class="material-symbols-outlined text-[16px]">chevron_right</span>
+<span class="font-label-md text-label-md text-primary font-bold">Atur Target &amp; Profil Pelatih</span>
+</div>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="flex-1 px-6 py-8 max-w-7xl w-full mx-auto">
+<!-- Page Header -->
+<div class="mb-8">
+<h1 class="font-headline-lg text-headline-lg text-on-surface">Atur Target &amp; Profil Pelatih</h1>
+<p class="font-body-md text-body-md text-on-surface-variant mt-1">
+          Sesuaikan target kalori dan makronutrisi atlet secara presisi serta kelola kode referral pelatih Anda.
+        </p>
+</div>
+<!-- 2-Column Clean Grid -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+<!-- Kolom Kiri: Atur Target Nutrisi Atlet -->
+<section class="lg:col-span-7 bg-surface-container-lowest rounded-xl p-6 card-elevation border border-outline-variant/40">
+<div class="flex items-center justify-between mb-6">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-xl bg-primary-container/15 text-primary flex items-center justify-center">
+<span class="material-symbols-outlined text-[22px]">track_changes</span>
+</div>
+<div>
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Atur Target Nutrisi Atlet</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Sinkronkan rencana nutrisi harian langsung ke aplikasi atlet</p>
+</div>
+</div>
+</div>
+<form class="space-y-6" id="target-form">
+<!-- Dropdown Pilih Atlet -->
+<div>
+<label class="block font-label-md text-label-md text-on-surface mb-2" for="athlete-select">
+                Pilih Atlet
+              </label>
+<div class="relative">
+<select class="w-full rounded-xl border border-outline-variant bg-surface-container-lowest px-4 py-3 font-body-lg text-body-lg text-on-surface focus:border-primary focus:ring-2 focus:ring-primary/20 transition-all" id="athlete-select">
+<option selected value="budi">Budi Santoso</option>
+<option value="siti">Siti Aminah</option>
+<option value="riko">Riko Pratama</option>
+<option value="dewi">Dewi Lestari</option>
+</select>
+</div>
+</div>
+<!-- Pemilih Tujuan Program -->
+<div>
+<span class="block font-label-md text-label-md text-on-surface mb-2">
+                Tujuan Program
+              </span>
+<div aria-label="Tujuan Program" class="grid grid-cols-3 gap-2 p-1.5 rounded-xl bg-surface-container-low" role="radiogroup">
+<button class="goal-btn py-2.5 px-3 rounded-lg font-label-lg text-label-lg transition-all duration-200 bg-surface-container-lowest text-primary font-bold shadow-sm" data-goal="Cutting" type="button">
+                  Cutting
+                </button>
+<button class="goal-btn py-2.5 px-3 rounded-lg font-label-lg text-label-lg transition-all duration-200 text-on-surface-variant hover:text-on-surface" data-goal="Maintenance" type="button">
+                  Maintenance
+                </button>
+<button class="goal-btn py-2.5 px-3 rounded-lg font-label-lg text-label-lg transition-all duration-200 text-on-surface-variant hover:text-on-surface" data-goal="Bulking" type="button">
+                  Bulking
+                </button>
+</div>
+</div>
+<!-- Input Target Kalori Harian -->
+<div>
+<label class="block font-label-md text-label-md text-on-surface mb-2" for="calories-input">
+                Target Kalori Harian
+              </label>
+<div class="relative flex items-center">
+<input class="w-full rounded-xl border border-outline-variant bg-surface-container-lowest pl-4 pr-16 py-3 font-numeric-stat text-numeric-stat text-on-surface focus:border-primary focus:ring-2 focus:ring-primary/20 transition-all" id="calories-input" type="text" value="2.100">
+<span class="absolute right-4 font-label-lg text-label-lg text-on-surface-variant">kkal</span>
+</div>
+</div>
+<!-- Input Target Makronutrisi -->
+<div>
+<div class="flex items-center justify-between mb-2">
+<span class="font-label-md text-label-md text-on-surface">Target Makronutrisi</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Distribusi harian (gram)</span>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+<!-- Protein -->
+<div class="p-4 rounded-xl bg-surface-container-low/70 border border-outline-variant/40">
+<label class="block font-label-md text-label-md text-on-surface-variant mb-1.5" for="protein-input">
+                    Protein
+                  </label>
+<div class="flex items-baseline gap-1.5">
+<input class="w-full bg-transparent border-0 p-0 font-numeric-stat text-numeric-stat text-on-surface focus:ring-0" id="protein-input" type="number" value="150">
+<span class="font-label-md text-label-md text-on-surface-variant">g</span>
+</div>
+<div class="mt-2.5 h-1.5 w-full rounded-full bg-surface-container-highest overflow-hidden">
+<div class="h-full bg-primary rounded-full" style="width: 30%;"></div>
+</div>
+</div>
+<!-- Karbohidrat -->
+<div class="p-4 rounded-xl bg-surface-container-low/70 border border-outline-variant/40">
+<label class="block font-label-md text-label-md text-on-surface-variant mb-1.5" for="carbs-input">
+                    Karbohidrat
+                  </label>
+<div class="flex items-baseline gap-1.5">
+<input class="w-full bg-transparent border-0 p-0 font-numeric-stat text-numeric-stat text-on-surface focus:ring-0" id="carbs-input" type="number" value="210">
+<span class="font-label-md text-label-md text-on-surface-variant">g</span>
+</div>
+<div class="mt-2.5 h-1.5 w-full rounded-full bg-surface-container-highest overflow-hidden">
+<div class="h-full bg-tertiary-container rounded-full" style="width: 45%;"></div>
+</div>
+</div>
+<!-- Lemak -->
+<div class="p-4 rounded-xl bg-surface-container-low/70 border border-outline-variant/40">
+<label class="block font-label-md text-label-md text-on-surface-variant mb-1.5" for="fat-input">
+                    Lemak
+                  </label>
+<div class="flex items-baseline gap-1.5">
+<input class="w-full bg-transparent border-0 p-0 font-numeric-stat text-numeric-stat text-on-surface focus:ring-0" id="fat-input" type="number" value="70">
+<span class="font-label-md text-label-md text-on-surface-variant">g</span>
+</div>
+<div class="mt-2.5 h-1.5 w-full rounded-full bg-surface-container-highest overflow-hidden">
+<div class="h-full bg-secondary rounded-full" style="width: 25%;"></div>
+</div>
+</div>
+</div>
+</div>
+<!-- Primary Action Button -->
+<div class="pt-2">
+<button class="w-full py-3.5 px-6 rounded-xl bg-primary-container text-on-primary font-label-lg text-label-lg font-bold flex items-center justify-center gap-2 hover:bg-primary active:scale-[0.97] transition-all duration-200 shadow-sm" id="save-target-btn" type="submit">
+<span class="material-symbols-outlined text-[20px]">sync</span>
+<span>Simpan &amp; Sinkronkan Target</span>
+</button>
+<p class="hidden mt-3 text-center font-body-sm text-body-sm text-primary font-medium" id="save-feedback">
+                Target nutrisi untuk Budi Santoso berhasil disinkronkan!
+              </p>
+</div>
+</form>
+</section>
+<!-- Kolom Kanan: Profil Pelatih & Kode Referral -->
+<section class="lg:col-span-5 space-y-6">
+<!-- Coach Profile Card -->
+<div class="bg-surface-container-lowest rounded-xl p-6 card-elevation border border-outline-variant/40">
+<h2 class="font-headline-sm text-headline-sm text-on-surface mb-5">Profil Pelatih &amp; Kode Referral</h2>
+<div class="flex items-center gap-4 pb-6 border-b border-outline-variant/40">
+<img alt="Foto profil pelatih Andi Pratama" class="w-16 h-16 rounded-2xl object-cover bg-surface-container shrink-0" data-alt="Portrait of an Indonesian male sports nutritionist coach in his early thirties wearing a clean emerald athletic polo shirt in a bright modern performance studio, natural soft lighting, crisp editorial photography style matching a light mode wellness dashboard." src="https://lh3.googleusercontent.com/aida/ALJJyrDGhQTosJci7JZjlA1AFgfbKMfN7YSwc7Zgi5NaJIlw5yyuatGbtyQVAm8-tSQKZof2tRQqfEGU0IDMs4tZVFFnn6VENKqJ8Y-SiGBCpbJ-yZT6QuDmzYqBGjXFxYcpAkRFN4lbbjUQdXHsiIQ28jtefTD711IE5mBfCtS5OAALkQBilOuBFmvkAR2QN4hBQKyw9DVyJxexwx-gou1yGQhX-zZTtFK-vq51618e0n7vO_rt">
+<div>
+<div class="flex items-center gap-2">
+<h3 class="font-headline-md text-headline-md text-on-surface">Andi Pratama</h3>
+<span class="material-symbols-outlined text-primary text-[18px]" style="font-variation-settings: &#39;FILL&#39; 1;">verified</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant mt-0.5">
+                  Sertifikasi CSCS • Sports Nutritionist • Pro Gym Menteng
+                </p>
+</div>
+</div>
+<!-- Coach Quick Stats -->
+<div class="grid grid-cols-2 gap-4 pt-5">
+<div class="p-3.5 rounded-xl bg-surface-container-low/70">
+<p class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Atlet Aktif</p>
+<p class="font-numeric-stat text-numeric-stat text-on-surface mt-1">18</p>
+</div>
+<div class="p-3.5 rounded-xl bg-surface-container-low/70">
+<p class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Kepatuhan Rata-rata</p>
+<p class="font-numeric-stat text-numeric-stat text-primary mt-1">86%</p>
+</div>
+</div>
+</div>
+<!-- Unique Referral Code Card -->
+<div class="bg-surface-container-lowest rounded-xl p-6 card-elevation border border-outline-variant/40">
+<div class="flex items-start justify-between gap-3 mb-4">
+<div>
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-secondary-container text-on-secondary-container font-label-sm text-label-sm mb-2">
+<span class="material-symbols-outlined text-[14px]">bolt</span>
+                  Ajak Atlet Baru
+                </span>
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Kode Referral Unik</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1">
+                  Bagikan kode ini kepada atlet baru agar akun mereka otomatis terhubung ke dasbor Anda.
+                </p>
+</div>
+</div>
+<div class="mt-4 p-4 rounded-xl bg-surface-container-low border border-dashed border-primary/40 flex items-center justify-between gap-3">
+<div>
+<p class="font-label-sm text-label-sm text-on-surface-variant">KODE PELATIH</p>
+<p class="font-numeric-stat text-numeric-stat text-primary tracking-wide mt-0.5" id="referral-code">COACHANDI-99</p>
+</div>
+<button class="px-4 py-2.5 rounded-xl bg-primary-container/15 text-primary hover:bg-primary-container hover:text-on-primary font-label-lg text-label-lg flex items-center gap-2 active:scale-[0.97] transition-all duration-200 shrink-0" id="copy-code-btn" type="button">
+<span class="material-symbols-outlined text-[18px]" id="copy-icon">content_copy</span>
+<span id="copy-label">Salin Kode</span>
+</button>
+</div>
+</div>
+</section>
+</div>
+</main>
+</div>
+<script>
+    // Segmented control for Tujuan Program
+    const goalButtons = document.querySelectorAll('.goal-btn');
+    goalButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        goalButtons.forEach((b) => {
+          b.classList.remove('bg-surface-container-lowest', 'text-primary', 'font-bold', 'shadow-sm');
+          b.classList.add('text-on-surface-variant');
+        });
+        btn.classList.add('bg-surface-container-lowest', 'text-primary', 'font-bold', 'shadow-sm');
+        btn.classList.remove('text-on-surface-variant');
+      });
+    });
+
+    // Form submit feedback
+    const targetForm = document.getElementById('target-form');
+    const saveFeedback = document.getElementById('save-feedback');
+    const athleteSelect = document.getElementById('athlete-select');
+
+    targetForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const selectedName = athleteSelect.options[athleteSelect.selectedIndex].text;
+      saveFeedback.textContent = `Target nutrisi untuk ${selectedName} berhasil disinkronkan!`;
+      saveFeedback.classList.remove('hidden');
+      setTimeout(() => {
+        saveFeedback.classList.add('hidden');
+      }, 3500);
+    });
+
+    // Copy referral code
+    const copyBtn = document.getElementById('copy-code-btn');
+    const copyLabel = document.getElementById('copy-label');
+    const copyIcon = document.getElementById('copy-icon');
+    const referralCode = document.getElementById('referral-code').textContent.trim();
+
+    copyBtn.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(referralCode);
+      } catch (err) {
+        // Fallback if clipboard API is unavailable
+      }
+      copyLabel.textContent = 'Tersalin!';
+      copyIcon.textContent = 'check';
+      setTimeout(() => {
+        copyLabel.textContent = 'Salin Kode';
+        copyIcon.textContent = 'content_copy';
+      }, 2000);
+    });
+  </script>
+</body></html>
