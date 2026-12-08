@@ -1,0 +1,5 @@
+{
+  "name": "nutricoach-laravel-boost",
+  "displayName": "NutriCoach Laravel Boost",
+  "description": "Integrasi MCP Server Laravel Boost untuk backend NutriCoach (inspeksi skema database, kueri read-only, pencarian dokumentasi ekosistem Laravel, dan log aplikasi)."
+}

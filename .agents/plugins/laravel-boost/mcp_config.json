@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "nutricoach-laravel-boost": {
+      "command": "php",
+      "args": [
+        "E:/Code/calorie_tracker/backend/artisan",
+        "boost:mcp"
+      ]
+    }
+  }
+}
