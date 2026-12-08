@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\Web\ClientAppController;
 use App\Http\Controllers\Web\CoachAuthController;
 use App\Http\Controllers\Web\CoachDashboardController;
 use Illuminate\Support\Facades\Auth;
@@ -7,14 +8,16 @@ use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
     $user = Auth::user();
-    if ($user && $user->isCoach() && $user->is_active) {
-        return redirect()->route('coach.clients.index');
+    if ($user && $user->is_active) {
+        return $user->isCoach()
+            ? redirect()->route('coach.clients.index')
+            : redirect()->route('client.dashboard');
     }
 
     return redirect()->route('login');
 })->name('home');
 
-// Autentikasi Web Dasbor Pelatih
+// Autentikasi Web Terpadu (Pelatih & Atlet/Klien — UC-01)
 Route::middleware('guest')->group(function (): void {
     Route::get('/login', [CoachAuthController::class, 'showLogin'])->name('login');
     Route::post('/login', [CoachAuthController::class, 'login'])->middleware('throttle:10,1')->name('login.attempt');
@@ -23,6 +26,16 @@ Route::middleware('guest')->group(function (): void {
 });
 
 Route::post('/logout', [CoachAuthController::class, 'logout'])->middleware('auth')->name('logout');
+
+// Aplikasi Web Mobile Klien / Atlet (Terproteksi Session Auth + Status Akun Aktif + RBAC role:client)
+Route::middleware(['auth', 'active', 'role:client'])
+    ->prefix('app')
+    ->name('client.')
+    ->group(function (): void {
+        Route::get('/', [ClientAppController::class, 'dashboard'])->name('dashboard');
+        Route::get('/search', [ClientAppController::class, 'search'])->name('search');
+        Route::get('/settings', [ClientAppController::class, 'settings'])->name('settings');
+    });
 
 // Dasbor Web Pelatih (Terproteksi Session Auth + Status Akun Aktif + RBAC role:coach)
 Route::middleware(['auth', 'active', 'role:coach'])

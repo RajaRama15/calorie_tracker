@@ -24,6 +24,7 @@ class CoachWebDashboardTest extends TestCase
     public function test_coach_can_register_on_web_and_access_empty_analytics_onboarding(): void
     {
         $response = $this->post('/register', [
+            'role' => 'coach',
             'name' => 'Coach Baru',
             'email' => 'baru.coach@nutricoach.id',
             'password' => 'password123',
@@ -49,7 +50,7 @@ class CoachWebDashboardTest extends TestCase
             ->assertSee('Belum Ada Data Analitik Atlet');
     }
 
-    public function test_client_account_is_rejected_on_coach_web_login_and_dashboard_routes(): void
+    public function test_client_login_redirects_to_mobile_app_and_is_forbidden_from_coach_dashboard(): void
     {
         $client = User::factory()->client()->create([
             'email' => 'atlet@nutricoach.id',
@@ -57,14 +58,13 @@ class CoachWebDashboardTest extends TestCase
         ]);
         $client->clientProfile()->create(['goal' => 'cutting']);
 
-        $loginResponse = $this->from(route('login'))->post('/login', [
+        $loginResponse = $this->post('/login', [
             'email' => 'atlet@nutricoach.id',
             'password' => 'password123',
         ]);
 
-        $loginResponse->assertRedirect(route('login'))
-            ->assertSessionHasErrors('email');
-        $this->assertGuest();
+        $loginResponse->assertRedirect(route('client.dashboard'));
+        $this->assertAuthenticatedAs($client);
 
         $dashboardResponse = $this->actingAs($client)->get('/coach/clients');
 

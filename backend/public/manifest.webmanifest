@@ -1,0 +1,10 @@
+{
+    "name": "NutriCoach — Pelacak Nutrisi Atlet & Pelatih",
+    "short_name": "NutriCoach",
+    "description": "Aplikasi pencatatan kalori dan makronutrisi harian atlet terintegrasi dengan dasbor pelatih.",
+    "start_url": "/app",
+    "display": "standalone",
+    "background_color": "#0b1329",
+    "theme_color": "#10b981",
+    "orientation": "portrait-primary"
+}

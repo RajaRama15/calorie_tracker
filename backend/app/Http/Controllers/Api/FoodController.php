@@ -14,17 +14,33 @@ class FoodController extends Controller
         $validated = $request->validate([
             'q' => ['nullable', 'string', 'max:100'],
             'limit' => ['nullable', 'integer', 'min:1', 'max:50'],
+            'refresh' => ['nullable', 'boolean'],
+            'local_only' => ['nullable', 'boolean'],
         ]);
 
         $keyword = $validated['q'] ?? '';
         $limit = (int) ($validated['limit'] ?? 20);
-        $foods = $foodSearchService->search($keyword, $limit);
+        $forceRefresh = $request->boolean('refresh');
+        $localOnly = $request->boolean('local_only');
+
+        $result = $foodSearchService->searchWithMetadata(
+            keyword: $keyword,
+            limit: $limit,
+            forceRefresh: $forceRefresh,
+            localOnly: $localOnly,
+            userId: $request->user()?->id,
+        );
 
         return response()->json([
-            'query' => $keyword,
-            'source' => 'local_cache',
-            'count' => $foods->count(),
-            'foods' => $foods,
+            'query' => $result['query'],
+            'source' => $result['source'],
+            'provider' => $result['provider'],
+            'provider_configured' => $foodSearchService->isActiveProviderConfigured($result['provider']),
+            'cached_new_items' => $result['cached_new_items'],
+            'rate_limited' => $result['rate_limited'],
+            'remaining_daily_quota' => $result['remaining_daily_quota'],
+            'count' => $result['foods']->count(),
+            'foods' => $result['foods'],
         ]);
     }
 }

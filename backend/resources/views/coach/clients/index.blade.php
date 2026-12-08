@@ -43,7 +43,7 @@
                 </div>
             @endif
             <div class="font-label-md text-label-md text-on-surface-variant bg-surface-container-lowest px-4 py-2 rounded-xl border border-outline-variant/40 shadow-xs">
-                Hari Ini • Pemantauan Aktif
+                {{ now()->locale('id')->translatedFormat('d M Y • H:i') }} WIB
             </div>
         </div>
     </div>

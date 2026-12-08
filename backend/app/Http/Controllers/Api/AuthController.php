@@ -191,6 +191,7 @@ class AuthController extends Controller
                     'name' => $coach->user?->name,
                     'certification' => $coach->certification,
                     'gym_name' => $coach->gym_name,
+                    'referral_code' => $coach->referral_code,
                     'is_active' => (bool) $coach->user?->is_active,
                 ] : null,
                 'active_target' => $profile->activeTarget ? [

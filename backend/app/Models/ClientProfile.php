@@ -120,6 +120,7 @@ class ClientProfile extends Model
                     'name' => $this->coach->user?->name,
                     'certification' => $this->coach->certification,
                     'gym_name' => $this->coach->gym_name,
+                    'referral_code' => $this->coach->referral_code,
                     'is_active' => $coachIsActive,
                 ] : null,
             ],

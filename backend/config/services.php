@@ -35,4 +35,25 @@ return [
         ],
     ],
 
+    'nutrition' => [
+        'provider' => env('NUTRITION_API_PROVIDER', 'edamam'),
+        'cache_ttl_hours' => (int) env('NUTRITION_CACHE_TTL_HOURS', 24),
+        'min_local_results' => (int) env('NUTRITION_MIN_LOCAL_RESULTS', 1),
+        'min_query_length' => (int) env('NUTRITION_MIN_QUERY_LENGTH', 3),
+        'max_external_results' => (int) env('NUTRITION_MAX_EXTERNAL_RESULTS', 8),
+        'rate_limit_per_minute' => (int) env('NUTRITION_RATE_LIMIT_PER_MINUTE', 5),
+        'daily_limit' => (int) env('NUTRITION_DAILY_LIMIT', 200),
+        'edamam' => [
+            'base_url' => env('EDAMAM_BASE_URL', 'https://api.edamam.com'),
+            'app_id' => env('EDAMAM_APP_ID'),
+            'app_key' => env('EDAMAM_APP_KEY'),
+        ],
+        'fatsecret' => [
+            'token_url' => env('FATSECRET_TOKEN_URL', 'https://oauth.fatsecret.com/connect/token'),
+            'api_url' => env('FATSECRET_API_URL', 'https://platform.fatsecret.com/rest/server.api'),
+            'client_id' => env('FATSECRET_CLIENT_ID'),
+            'client_secret' => env('FATSECRET_CLIENT_SECRET'),
+        ],
+    ],
+
 ];
