@@ -112,6 +112,8 @@ class DatabaseSeeder extends Seeder
                 'weight_kg' => 76.5,
                 'height_cm' => 174.0,
                 'goal' => 'cutting',
+                'coach_note' => 'Pertahankan asupan kalori di kisaran 2.100 kkal. Tambahkan 1 porsi dada ayam atau whey protein di sore hari untuk memenuhi target 150g protein.',
+                'coach_note_updated_at' => now()->subHours(3),
             ]
         );
         NutritionTarget::assignNewTarget($budiProfile, [
@@ -310,6 +312,49 @@ class DatabaseSeeder extends Seeder
                 'consumed_at' => $date,
                 'meal_time' => MealLog::TIME_SNACK,
                 'serving_grams' => 300,
+            ]);
+        }
+
+        // Seed log Riko Pratama (contoh kelebihan kalori hari ini untuk filter peringatan)
+        $rikoProfile->mealLogs()->delete();
+        for ($i = 6; $i >= 0; $i--) {
+            $date = Carbon::today()->subDays($i)->toDateString();
+            $isOverCalorieDay = ($i === 0);
+
+            MealLog::create([
+                'client_id' => $rikoProfile->id,
+                'food_item_id' => $foods['local_rolled_oats']->id,
+                'consumed_at' => $date,
+                'meal_time' => MealLog::TIME_BREAKFAST,
+                'serving_grams' => 150,
+            ]);
+            MealLog::create([
+                'client_id' => $rikoProfile->id,
+                'food_item_id' => $foods['local_white_rice']->id,
+                'consumed_at' => $date,
+                'meal_time' => MealLog::TIME_LUNCH,
+                'serving_grams' => $isOverCalorieDay ? 550 : 420,
+            ]);
+            MealLog::create([
+                'client_id' => $rikoProfile->id,
+                'food_item_id' => $foods['local_chicken_breast_fried']->id,
+                'consumed_at' => $date,
+                'meal_time' => MealLog::TIME_LUNCH,
+                'serving_grams' => $isOverCalorieDay ? 350 : 250,
+            ]);
+            MealLog::create([
+                'client_id' => $rikoProfile->id,
+                'food_item_id' => $foods['local_white_rice']->id,
+                'consumed_at' => $date,
+                'meal_time' => MealLog::TIME_DINNER,
+                'serving_grams' => 400,
+            ]);
+            MealLog::create([
+                'client_id' => $rikoProfile->id,
+                'food_item_id' => $foods['local_grilled_salmon']->id,
+                'consumed_at' => $date,
+                'meal_time' => MealLog::TIME_DINNER,
+                'serving_grams' => 280,
             ]);
         }
     }

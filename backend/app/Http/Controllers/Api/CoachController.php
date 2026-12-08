@@ -76,7 +76,7 @@ class CoachController extends Controller
     {
         $validated = $request->validate([
             'status' => ['nullable', Rule::in(['active', 'inactive', 'all'])],
-            'filter' => ['nullable', Rule::in(['all', 'low_protein', 'over_calories'])],
+            'filter' => ['nullable', Rule::in(['all', 'low_protein', 'over_calories', 'no_log'])],
             'search' => ['nullable', 'string', 'max:100'],
             'date' => ['nullable', 'date_format:Y-m-d'],
         ]);

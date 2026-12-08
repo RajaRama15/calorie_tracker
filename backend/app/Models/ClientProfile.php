@@ -25,12 +25,15 @@ class ClientProfile extends Model
         'weight_kg',
         'height_cm',
         'goal',
+        'coach_note',
+        'coach_note_updated_at',
     ];
 
     protected function casts(): array
     {
         return [
             'coach_linked_at' => 'datetime',
+            'coach_note_updated_at' => 'datetime',
             'weight_kg' => 'float',
             'height_cm' => 'float',
         ];
@@ -105,6 +108,8 @@ class ClientProfile extends Model
         return [
             'date' => $date,
             'goal' => $this->goal,
+            'coach_note' => $this->coach_note,
+            'coach_note_updated_at' => $this->coach_note_updated_at?->toIso8601String(),
             'coaching_status' => [
                 'is_linked' => $coachExists,
                 'has_active_coach' => $this->hasActiveCoach(),

@@ -13,10 +13,14 @@ class EnsureUserHasRole
         $user = $request->user();
 
         if (! $user || ! in_array($user->role, $roles, true)) {
-            return response()->json([
-                'message' => 'Akses ditolak. Peran akun Anda tidak memiliki izin untuk mengakses sumber daya ini.',
-                'code' => 'FORBIDDEN_ROLE',
-            ], Response::HTTP_FORBIDDEN);
+            if ($request->is('api/*') || $request->expectsJson()) {
+                return response()->json([
+                    'message' => 'Akses ditolak. Peran akun Anda tidak memiliki izin untuk mengakses sumber daya ini.',
+                    'code' => 'FORBIDDEN_ROLE',
+                ], Response::HTTP_FORBIDDEN);
+            }
+
+            abort(Response::HTTP_FORBIDDEN, 'Akses ditolak. Halaman ini khusus untuk peran '.implode(', ', $roles).'.');
         }
 
         return $next($request);
