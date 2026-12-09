@@ -55,11 +55,11 @@
     @endphp
 
     <div class="flex flex-col space-y-5">
-        <!-- 1) Coach Status Pill & Direct Light/Dark Theme Switcher -->
-        <div class="flex items-center justify-between gap-2">
+        <!-- 1) Coach Status Pill -->
+        <div class="flex items-center">
             @if ($coaching['has_active_coach'] && $coaching['coach'])
                 <a
-                    class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-secondary-container/45 dark:bg-[#10b981]/15 text-on-secondary-container dark:text-[#34d399] border border-primary-container/20 dark:border-[#10b981]/25 max-w-[62%]"
+                    class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-secondary-container/45 dark:bg-[#10b981]/15 text-on-secondary-container dark:text-[#34d399] border border-primary-container/20 dark:border-[#10b981]/25 max-w-full"
                     href="{{ route('client.settings') }}"
                 >
                     <span class="w-2 h-2 rounded-full bg-primary dark:bg-[#10b981] animate-pulse shrink-0"></span>
@@ -69,7 +69,7 @@
                 </a>
             @elseif ($coaching['is_linked'] && ! $coaching['coach_is_active'])
                 <a
-                    class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-tertiary-fixed dark:bg-amber-950/60 text-on-tertiary-fixed-variant dark:text-amber-300 border border-tertiary/20 max-w-[62%]"
+                    class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-tertiary-fixed dark:bg-amber-950/60 text-on-tertiary-fixed-variant dark:text-amber-300 border border-tertiary/20 max-w-full"
                     href="{{ route('client.settings') }}"
                 >
                     <span class="w-2 h-2 rounded-full bg-tertiary-container shrink-0"></span>
@@ -79,30 +79,13 @@
                 </a>
             @else
                 <a
-                    class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-surface-container-high dark:bg-[#1e293b] text-on-surface-variant dark:text-[#94a3b8] border border-outline-variant/30 dark:border-white/10"
+                    class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-surface-container-high dark:bg-[#1e293b] text-on-surface-variant dark:text-[#94a3b8] border border-outline-variant/30 dark:border-white/10 max-w-full"
                     href="{{ route('client.settings') }}"
                 >
                     <span class="material-symbols-outlined text-[13px] text-primary dark:text-[#34d399]">person</span>
                     <span class="font-label-sm text-label-sm font-bold tracking-wider uppercase">Mode Mandiri</span>
                 </a>
             @endif
-
-            <!-- Direct Theme Switcher Pill (Terang / Gelap) -->
-            <button
-                aria-label="Ganti Tema Terang atau Gelap"
-                class="inline-flex items-center gap-1 bg-surface-container-high dark:bg-[#1e293b] p-1 rounded-full shadow-xs border border-outline-variant/30 dark:border-white/5 active:scale-95 transition-transform shrink-0 cursor-pointer"
-                onclick="window.toggleNutriTheme()"
-                type="button"
-            >
-                <span class="flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-surface-container-lowest text-primary shadow-xs font-label-sm text-label-sm font-bold transition-all" id="pillLight">
-                    <span class="material-symbols-outlined text-[13px]">light_mode</span>
-                    Terang
-                </span>
-                <span class="flex items-center gap-1 px-2.5 py-0.5 rounded-full text-on-surface-variant font-label-sm text-label-sm font-semibold transition-all" id="pillDark">
-                    <span class="material-symbols-outlined text-[13px]">dark_mode</span>
-                    Gelap
-                </span>
-            </button>
         </div>
 
         <!-- Greeting & Date Navigator -->
